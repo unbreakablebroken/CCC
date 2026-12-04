@@ -1,0 +1,6 @@
+{
+  "name": "Chalte Chalte Cafe",
+  "description": "A warm, casual neighborhood chai-stop website for Chalte Chalte Cafe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

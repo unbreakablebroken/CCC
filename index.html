@@ -1,0 +1,3106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Chalte Chalte Cafe — Your Chai-Stop on the Way</title>
+  <meta name="description" content="Chalte Chalte Cafe is a warm neighborhood chai-stop for fresh cutting chai, filter coffee, bun maska, and unhurried corners along your route." />
+  <meta property="og:title" content="Chalte Chalte Cafe — Your Chai-Stop on the Way" />
+  <meta property="og:description" content="A warm, unpretentious neighborhood chai-stop for fresh brews, warm toasties, free Wi-Fi, and easy conversations." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('chalte_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Fraunces (bold retro display), DM Sans (clean body), Caveat (subtle handwritten tagline only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500&display=swap" rel="stylesheet" />
+
+  <!-- REPLACE PLACEHOLDER: Update LocalBusiness JSON-LD with real café address, coordinates, phone, URL, and opening hours -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Chalte Chalte Cafe",
+    "description": "A warm, casual neighborhood chai-stop serving fresh cutting chai, filter coffee, bun maska, and quick snacks.",
+    "url": "https://example.com",
+    "telephone": "+91-XXXXXXXXXX",
+    "servesCuisine": ["Indian", "Tea", "Coffee", "Bakery"],
+    "priceRange": "₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Opposite to Moon Medical, Aziz Bagh, Toli Chowki",
+      "addressLocality": "Shaikpet, Hyderabad",
+      "addressRegion": "Telangana",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "22:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "23:00"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-cream: #FAF6EF;
+      --bg-surface: #F3EAD8;
+      --bg-elevated: #FAF6EF;
+      --terracotta: #C4623F;
+      --terracotta-hover: #2E241F;
+      --mustard: #D9A441;
+      --ink: #3B2F2A;
+      --ink-muted: #7A6A5F;
+      --border-hairline: #E5D9C5;
+      --success: #6B8E4E;
+      --dark-accent: #2E241F;
+      --on-primary: #FAF6EF;
+      --on-secondary: #2E241F;
+      --footer-bg: #2E241F;
+      --footer-text: #FAF6EF;
+      --footer-contact: #F3EAD8;
+      --footer-muted: #E5D9C5;
+      --photo-glow-1: rgba(217, 164, 65, 0.25);
+      --photo-glow-2: rgba(196, 98, 63, 0.2);
+      --map-grid-line: rgba(59, 47, 42, 0.04);
+      --paper-shadow: rgba(46, 36, 31, 0.16);
+      --paper-crease-dark: rgba(59, 47, 42, 0.085);
+      --paper-crease-light: rgba(255, 252, 244, 0.65);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-cream: #1C1613;
+      --bg-surface: #2A211C;
+      --bg-elevated: #352A24;
+      --terracotta: #E07A52;
+      --terracotta-hover: #F08D63;
+      --mustard: #E8B85A;
+      --ink: #F5EDE0;
+      --ink-muted: #A8988C;
+      --border-hairline: #3D322B;
+      --success: #8FB56B;
+      --dark-accent: #120D0B;
+      --on-primary: #120D0B;
+      --on-secondary: #120D0B;
+      --footer-bg: #120D0B;
+      --footer-text: #F5EDE0;
+      --footer-contact: #A8988C;
+      --footer-muted: #A8988C;
+      --photo-glow-1: rgba(232, 184, 90, 0.14);
+      --photo-glow-2: rgba(224, 122, 82, 0.14);
+      --map-grid-line: rgba(245, 237, 224, 0.05);
+      --paper-shadow: rgba(0, 0, 0, 0.44);
+      --paper-crease-dark: rgba(10, 6, 4, 0.36);
+      --paper-crease-light: rgba(245, 237, 224, 0.085);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.085;
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHqElEQVR4nE2XedTWcxrGP/aTTJbByZqUpZDtTZqILOltkqVBaBoxlpxhbMOMQihZsmQdS51eyjJDlhIxR2oQY3tNnWSMojMpZEKohMt9vef6wx/PeZ7zPL/n+72/130t9xfgv8B+wAuSHgAmS/oTsD/QFegr6bd55gdghKTG+nwZ0CbPzpd0DHAR8DfggFqnC/CepEslTZc0Bhhfv3eWtErSDYBfnC/pKOBu4K/Ay8A3ec2SdB9wsaSngIXAelmsJ/BLSVsBQ4B7gD9IOlLS3pIuAfz6BHhT0gWShkhqByyVtIGkmXgxSW9I+lrSacDBwLV5eHNJIyUdBnQEvpPkTX8DTAemAt9LMnrXAR9KuhPYFng/iBjVFwrRZyVNAl6V9KsqbqUPRjbxqVYGIsP5C6BZ0uvAjfXgt8Dfgbcl3S/pGklLgE6Spkla7AIkrSgktgZeAVzkVpKWpl0+5GBJG0vaXZKRv9wtWJo+f1fV9an+/UPSVcB/gA+A5YXKi4HsQKA9cAewCjhG0nBJiwqVucAiYJykeyQ9BvwvRTdIWkeSW9RRkr/fPe1gOHCFJJPn6CJH65DN5BoN3J8T7ADsXAjsWJX/WL03Z3qkYLdlsv9XBbkljxgdYK3a7PeSjgeM2l5pQStvLukTt+BxSfOL8U+bjGFtQ/Xw5GL5TUXCbfPZfTbxnjTEkk4E3IY+kraX9O/iRXdJbleTDyZpdlTSTdJBKWxNePOaeeECtgAGm3jA9WYxcBzgNnwJtMuGe+a33kFns2rV2iXjQZLOlWQkLsozM6odp1Zh47O2eTTJfQfelXRX9l3PLTg+FXVMVTtGVsNTwEzDXnIaGhneYT7klP+UNCKteTkbnl0cMBHPjQy98dlAf2BP4AlJg8KZKaRS9/5x9yfm836ZR/f4wtCgcaFNRtIpkm6R5AXnhLyW4I8p0O/PALcAs4v9/aKOiT5sndwEnmkDLPWc7hZsaAmW0exTD8yL9F4r+ZwVmFcUOhPz2zzA7D5HUntJJ8UZu8U/hrQsClcC9pTT8kxzIfMpYE95F3hY0qbhGq3S+2NdvaSFZUz9Spr/qt7ZD/zQE7X4RwWlF1ngk0q6olpwaCnheRPQyMT1/PvDdsnylIHlH7tJOiPG1hCVjYyzLidQD6xTGLYpcTL7tZlvl1xQkG8SOM8quXYuy12Wk62RtK/tuhBpChr3Surt91jz3n4vOz4y/OqV9VqHRzzohS0vSTYky9G+3qOkM0PSrDjfV5HccrctXLk4UD9nOy73m5vvHGitE1pGZpkdNr9NjSP68yAX0D/QWL/TQ5IZ6Y/ZfXd5+E5xv2Gl/TMD6ZlxyM8lPWSiZtMukeSaFG1OrRN73ybFXibpRcB84Z20wV7eN6ccmAjew0HkOLUF20qBC4CPEzA94mi3SjIf9ilFNactjflf7zjkkijDufFcZN/THBiQvk5Ov8clFR3LDTmh9d2r7HiCLVfSeeXlj5orgE3Fdj1a0moXUkr6NWBSbxDPNzJ/ie7NA0f8rS0o1IbbJdOtef95oxjHh6VzF+fhwtJZDWwKvFSW2imEWz9mZc9fDJxXMjvB/4/bGeYznCNZx+j+P2HnomYTotwQBYwLGW2lbd2e5PqI6NbpN8HZUDHsCckueGGMaVbJ6o850KOVkDa4seZJuGRLn2su+Pms28MFXG5IPXiEhOekoM5xRMM5JtORX7vYSpOO9v4hSbjWaWNjyLk8GeL+G82HjFhGN88Rg+MxLfY7NpF8XBHISBzwMxJubuLY3TJu+QRXA1tK8sY2nU2y6c3OekmfJX7d2n4xLAdWn1i3LXxUy7QU42nOwOG43SXDxJUZWG3LW8bn3be25QN2zp5xs+3ieC5+jsMoyeqxa9cg05wZ0dOX8+AESzMHb1nUfbQ/HxIz2trDQ2aDBVnc0jKZXg1fmqznxKvl6FmgUxBaGD/omWnJpnVb+PN5tc7z57WRaUvsGvJHknRTM+HeG4/3n21GtuelgXxkoHw+M+HIRPjYSPWjaL57Um+UzSxT0+s57IllaB8TZtvJ3JOVWXCaE8/EA27O5OOYPSpW3RhXc6GjMlxYZl/nMJ6QHkyvd4icTWgblcnYIUj4nbfS36boe25GsymR2adxM59wdlLNyHxphsdB22QgNYI3RYoOHyOxKsW4BTava3IHWZwiGJDx2ax+Ooy93Z5fcvEMd2lO1D73B1uoyfVt1HCER7Lixb6ZorvE7eykB0UJX9jC4wWHm2tRXVu3oFUemJ9pdXzCaV4i08T6XS3wlYlVobN2YtSwHm7L9ViWca5X7hkzE88DwiX7h8fzDrF9S3VoS3rmVPdlJjCsjs6dMpz4/bP0zfeBdnG4phQ3LEU350JytMf4uGKbWHhDRvTGkLRr0tZhtdoFPOB08vSaMFqUSm0sHskmhUjH5t5gPnyfKcnDhu17oyKsJTzRTpnvbc83ZmoeljRdN1PWisyKy4hEpmRRp9o3mY4mZCH3skvMZ3Sm2avidE7FkzLpekh9r27R04LQB4HZjuq7x2YhpGW8JAl5GMnz5tho39yU3fc5SbOuubJ5EuoW5v/Z98lE7SVBxwu7hadmFP/C13AfIG2zw16dcczm5iTt/xPW3rpq2deoeQAAAABJRU5ErkJggg==");
+      background-repeat: repeat;
+    }
+
+    [data-theme="dark"] body::before {
+      opacity: 0.1;
+    }
+
+    main {
+      flex: 1 0 auto;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Accessible keyboard focus states */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--dark-accent);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-cream);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px 12px;
+      padding-block: 14px;
+    }
+
+    .brand-mark {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1rem, 4.4vw, 1.25rem);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .header-nav a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding-block: 6px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover,
+    .header-nav a[aria-current="page"] {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    .header-nav a[aria-current="page"] {
+      font-weight: 600;
+    }
+
+    .theme-toggle {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--terracotta);
+    }
+
+    /* Section Spacing */
+    section {
+      padding-block: 44px 56px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1.03125rem;
+    }
+
+    /* 1. Hero (Centered Monumental Wordmark + Scroll-In Story) */
+    .hero {
+      padding-block: 0;
+    }
+
+    .hero-stage {
+      min-height: calc(100dvh - 82px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-block: 48px 40px;
+    }
+
+    .hero-title {
+      margin: 0 auto;
+      max-width: 11ch;
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 10.8vw, 8.75rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .hero-tagline {
+      margin: 14px auto 0;
+      font-family: var(--font-hand);
+      font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--terracotta);
+      text-align: center;
+    }
+
+    .hero-scroll-cue {
+      margin-top: 44px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .hero-scroll-cue:hover {
+      color: var(--terracotta);
+      transform: translateY(2px);
+    }
+
+    .hero-story {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 64px 88px;
+    }
+
+    .hero-reveal {
+      max-width: 640px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 44px, 0);
+      transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out);
+    }
+
+    .hero-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero-copy {
+      margin: 0 0 32px;
+      max-width: 48ch;
+      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: var(--on-primary);
+      border: 1.5px solid var(--terracotta);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta-hover);
+      border-color: var(--terracotta-hover);
+      color: var(--on-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border-hairline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--mustard);
+      border-color: var(--mustard);
+      color: var(--on-secondary);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      margin-top: 24px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 2. Menu & Order (Card Grid + Bottom Pull-Up Cart Bar) */
+    .ai-photo-notice {
+      margin: 10px 0 0;
+      font-size: 0.84375rem;
+      color: var(--ink-muted);
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .menu-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .menu-column-header {
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-hairline);
+    }
+
+    .menu-column-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .menu-column-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu-subsection {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .menu-subsection:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .menu-subheading {
+      margin: 0 0 8px;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .menu-sub-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .menu-empty-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      filter: drop-shadow(0 6px 12px var(--paper-shadow));
+      transition: transform 200ms var(--ease-out), filter 200ms var(--ease-out);
+    }
+
+    .product-card:nth-child(3n + 1) {
+      transform: rotate(-0.55deg);
+    }
+
+    .product-card:nth-child(3n + 2) {
+      transform: rotate(0.45deg);
+    }
+
+    .product-card:nth-child(3n) {
+      transform: rotate(-0.3deg);
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px) rotate(0deg);
+      filter: drop-shadow(0 12px 18px var(--paper-shadow));
+    }
+
+    .product-paper {
+      position: relative;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      padding: 18px 16px 20px;
+      clip-path: polygon(
+        0% 1.8%, 5% 0.6%, 11% 2%, 17% 0.4%, 24% 1.7%, 31% 0.5%, 38% 1.9%, 45% 0.6%, 53% 1.8%, 60% 0.4%, 67% 1.6%, 75% 0.5%, 82% 2%, 89% 0.7%, 95% 1.7%, 100% 0.6%,
+        99.1% 14%, 100% 28%, 98.9% 43%, 100% 59%, 99% 74%, 100% 88%, 99.3% 98.4%,
+        94% 99.6%, 87% 98.1%, 80% 99.5%, 72% 98.2%, 65% 99.7%, 58% 98.3%, 50% 99.6%, 42% 98.1%, 35% 99.5%, 27% 98.2%, 20% 99.7%, 12% 98.3%, 6% 99.6%, 0.6% 98.4%,
+        0% 86%, 1.1% 71%, 0% 56%, 1% 41%, 0% 25%, 1% 12%
+      );
+    }
+
+    .product-card:nth-child(3n + 2) .product-paper {
+      clip-path: polygon(
+        0.5% 0.7%, 6% 1.9%, 13% 0.5%, 20% 1.8%, 28% 0.4%, 35% 2%, 43% 0.6%, 51% 1.7%, 58% 0.5%, 66% 1.9%, 74% 0.6%, 81% 1.8%, 88% 0.4%, 94% 1.6%, 100% 0.8%,
+        98.9% 16%, 100% 32%, 99% 49%, 100% 66%, 99.1% 82%, 99.6% 98.6%,
+        93% 98.2%, 86% 99.7%, 78% 98.3%, 70% 99.5%, 62% 98.1%, 54% 99.6%, 46% 98.2%, 38% 99.7%, 30% 98.1%, 22% 99.5%, 14% 98.3%, 7% 99.6%, 0% 98.3%,
+        1% 83%, 0% 67%, 1.1% 50%, 0% 34%, 0.9% 18%
+      );
+    }
+
+    .product-card:nth-child(3n) .product-paper {
+      clip-path: polygon(
+        0% 1.4%, 7% 0.4%, 15% 1.7%, 22% 0.6%, 30% 2%, 37% 0.5%, 45% 1.6%, 53% 0.4%, 61% 1.9%, 69% 0.6%, 77% 1.8%, 85% 0.5%, 92% 1.7%, 100% 0.5%,
+        99.2% 19%, 100% 36%, 98.8% 53%, 100% 71%, 99% 87%, 99.7% 98.9%,
+        91% 99.6%, 84% 98.1%, 76% 99.4%, 68% 98.2%, 60% 99.7%, 52% 98.1%, 44% 99.5%, 36% 98.3%, 28% 99.6%, 19% 98.2%, 11% 99.5%, 4% 98.4%, 0.2% 99.2%,
+        0.9% 84%, 0% 65%, 1% 47%, 0% 29%, 1.1% 13%
+      );
+    }
+
+    /* Crumpled paper folds & creases */
+    .product-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(128deg, transparent 22%, var(--paper-crease-dark) 23.4%, var(--paper-crease-light) 24.8%, transparent 27%),
+        linear-gradient(44deg, transparent 54%, var(--paper-crease-dark) 55.6%, var(--paper-crease-light) 57%, transparent 59.5%),
+        linear-gradient(164deg, transparent 71%, var(--paper-crease-dark) 72.4%, var(--paper-crease-light) 73.6%, transparent 76%),
+        radial-gradient(ellipse at 14% 12%, var(--paper-crease-dark), transparent 38%),
+        radial-gradient(ellipse at 88% 86%, var(--paper-crease-dark), transparent 40%);
+    }
+
+    .product-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        linear-gradient(24deg, transparent 62%, var(--paper-crease-light) 63.2%, var(--paper-crease-dark) 64.2%, transparent 66%),
+        linear-gradient(108deg, transparent 78%, var(--paper-crease-dark) 79%, var(--paper-crease-light) 80.2%, transparent 82.5%);
+      opacity: 0.65;
+    }
+
+    .product-media {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 25%, var(--photo-glow-1), transparent 55%),
+        radial-gradient(circle at 80% 75%, var(--photo-glow-2), transparent 55%),
+        var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-media-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .product-media-art svg {
+      width: 100%;
+      height: 100%;
+      max-height: 190px;
+    }
+
+    .product-media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+    }
+
+    .product-media.is-fallback .product-media-fallback {
+      display: flex;
+    }
+
+    .product-body {
+      position: relative;
+      z-index: 1;
+      padding: 14px 4px 2px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      gap: 8px;
+    }
+
+    .product-category {
+      margin: 0;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-imported {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      border-bottom: 2px solid var(--mustard);
+      line-height: 1.25;
+    }
+
+    .product-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      flex: 1 1 auto;
+    }
+
+    .product-tiers {
+      margin: 0;
+      font-size: 0.78125rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .variant-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .variant-btn {
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-height: 34px;
+      padding: 5px 4px;
+      border-radius: 5px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .variant-btn:hover {
+      color: var(--ink);
+    }
+
+    .variant-btn[aria-pressed="true"] {
+      background-color: var(--terracotta);
+      color: var(--on-primary);
+    }
+
+    .product-footer {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-order {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--terracotta);
+      background-color: var(--bg-elevated);
+      color: var(--terracotta);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-order:hover {
+      background-color: var(--terracotta);
+      color: var(--on-primary);
+    }
+
+    .btn-order:active {
+      transform: translateY(1px);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--terracotta);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      width: 34px;
+      height: 38px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .qty-btn:hover {
+      background-color: var(--mustard);
+      color: var(--on-secondary);
+    }
+
+    .qty-value {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    /* Bottom Pull-Up Cart Bar */
+    body.has-cart-bar {
+      padding-bottom: 78px;
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-top: 1.5px solid var(--terracotta);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+      transform: translateY(115%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .cart-bar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 10px;
+    }
+
+    .cart-bar-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-bar-count {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .cart-bar-total {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cart-bar-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Checkout & Delivery Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(18, 13, 11, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      appearance: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .fulfillment-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .fulfillment-btn {
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .fulfillment-btn[aria-pressed="true"] {
+      background-color: var(--terracotta);
+      color: var(--on-primary);
+    }
+
+    .order-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-line-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .order-line-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .order-line-unit {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .order-line-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .order-line-price {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      min-width: 48px;
+      text-align: right;
+    }
+
+    .order-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 1.125rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .order-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .order-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+
+    .order-input::placeholder {
+      color: var(--ink-muted);
+      opacity: 1;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-actions .btn {
+      width: 100%;
+    }
+
+    .order-actions .btn-secondary {
+      background-color: var(--bg-elevated);
+    }
+
+    .order-secondary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-clear-btn {
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .order-clear-btn:hover {
+      color: var(--terracotta);
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .order-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* 5. Find Us */
+    .find-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .find-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .find-block-label {
+      margin: 0 0 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+    }
+
+    .find-address {
+      margin: 0;
+      font-style: normal;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+
+    .hours-table tr:last-child th,
+    .hours-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-table th {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hours-table td {
+      text-align: right;
+      color: var(--ink-muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-links .btn-secondary {
+      background-color: var(--bg-elevated);
+    }
+
+    .map-embed {
+      min-height: 360px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .map-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      flex: 1 1 auto;
+    }
+
+    /* 6. Footer (Centered Sign-Off) */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding-block: 56px 48px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--footer-text);
+    }
+
+    .footer-contact {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--footer-contact);
+      max-width: 48ch;
+    }
+
+    .footer-contact a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-contact a:hover {
+      color: var(--mustard);
+    }
+
+    .footer-note {
+      margin: 8px 0 0;
+      font-size: 0.8125rem;
+      color: var(--footer-muted);
+    }
+
+    .footer-credit {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--footer-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Responsive Breakpoints (Mobile-first: 360px -> Tablet -> 1440px) */
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 28px;
+      }
+
+      .menu-sub-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .menu-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .header-inner {
+        padding-block: 16px;
+        gap: 16px 24px;
+      }
+
+      .header-nav {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        gap: 24px;
+      }
+
+      .brand-mark {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        font-size: 1.25rem;
+      }
+
+      .theme-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+      }
+    }
+
+    @media (min-width: 900px) {
+      section {
+        padding-block: 56px 72px;
+      }
+
+      .hero {
+        padding-block: 0;
+      }
+
+      .hero-story {
+        padding-block: 80px 104px;
+      }
+
+      .menu-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .menu-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .find-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#home" data-page-link="home" aria-current="page">Home</a>
+        <a href="#order" data-page-link="order">Order</a>
+        <a href="#find-us" data-page-link="find-us">Find Us</a>
+      </nav>
+      <a class="brand-mark" href="#home" data-page-link="home">Chalte Chalte Cafe</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <span id="theme-toggle-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- PAGE 1: HOME -->
+    <section class="hero page-view" id="page-home" data-page="home" aria-labelledby="hero-heading">
+      <div class="container hero-stage">
+        <h1 class="hero-title" id="hero-heading">Chalte Chalte Cafe</h1>
+
+        <!--
+          TAGLINE OPTIONS (pick one, or write your own):
+          Active: "Your chai-stop on the way."
+          Alternate 1: "Pause for a cup, carry the warmth."
+          Alternate 2: "Good chai, warm toast, zero rush."
+        -->
+        <p class="hero-tagline">Your chai-stop on the way.</p>
+
+        <a class="hero-scroll-cue" href="#home-story" id="hero-scroll-cue" aria-label="Scroll down to read about Chalte Chalte Cafe">
+          <span>Scroll</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-story" id="home-story">
+        <div class="container">
+          <div class="hero-reveal" id="hero-reveal">
+            <!-- REPLACE PLACEHOLDER: Short intro copy tailored to your neighborhood and regulars -->
+            <p class="hero-copy">
+              A sunlit corner for freshly brewed masala chai, crisp bun maska, and an easy pause between wherever you just left and wherever you are headed next.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="#order"
+                data-page-link="order"
+                aria-label="Open the menu and order page"
+              >
+                Order Chai &amp; Snacks
+              </a>
+
+              <!-- REPLACE PLACEHOLDER: Replace 91XXXXXXXXXX with your 10-digit Indian WhatsApp number (keep 91 prefix) -->
+              <a
+                class="btn btn-secondary"
+                href="https://wa.me/91XXXXXXXXXX"
+                aria-label="Message Chalte Chalte Cafe on WhatsApp"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                WhatsApp Us
+              </a>
+            </div>
+
+            <!-- REPLACE PLACEHOLDER: Update daily hours if needed -->
+            <div class="hero-meta">
+              <span>Toli Chowki, Hyderabad</span>
+              <span aria-hidden="true">·</span>
+              <span>Open Daily 7:30 AM – 10:30 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MENU & ORDER -->
+    <section class="page-view" id="page-order" data-page="order" aria-labelledby="order-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Menu &amp; Order</p>
+          <h2 class="section-title" id="order-heading">Daily Menu</h2>
+          <p class="section-subtitle">
+            Browse Breakfast and Lunch/Dinner selections.
+          </p>
+          <p class="ai-photo-notice">
+            Note: Product photos shown here are temporary AI-generated images until real café photos are added.
+          </p>
+        </div>
+
+        <div class="menu-columns">
+          <!-- COLUMN 1: BREAKFAST -->
+          <div class="menu-column" id="column-breakfast" aria-labelledby="heading-breakfast">
+            <div class="menu-column-header">
+              <h3 class="menu-column-title" id="heading-breakfast">Breakfast</h3>
+            </div>
+            <div class="menu-column-list">
+              <!-- SUBHEADING 1: IDLI -->
+              <div class="menu-subsection" id="sub-idli">
+                <h4 class="menu-subheading">Idli</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="plain-idli" data-item-name="Plain Idli" data-item-price="70">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/plain_idli_plate_1796392694411.jpg"
+                          alt="Temporary AI photo of soft steamed Plain Idli with chutney and sambar"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Plain Idli</h5>
+                        <p class="product-desc">Soft steamed rice cakes served with fresh coconut chutney and hot sambar.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹70</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Plain Idli">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="ghee-karam-podi-idli" data-item-name="Ghee Karam Podi Idli" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/ghee_karam_podi_idli_1796392695844.jpg"
+                          alt="Temporary AI photo of Ghee Karam Podi Idli coated in red podi and ghee"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Ghee Karam Podi Idli</h5>
+                        <p class="product-desc">Steamed idlis tossed in fiery spiced karam podi, melted ghee, and curry leaves.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Ghee Karam Podi Idli">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="butter-idli" data-item-name="Butter Idli" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/plain_idli_plate_1796392694411.jpg"
+                          alt="Temporary AI photo of steaming Butter Idli topped with butter, chutney, and sambar"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Butter Idli</h5>
+                        <p class="product-desc">Fluffy hot idlis topped with a generous melt of creamy butter.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Butter Idli">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 2: VADA -->
+              <div class="menu-subsection" id="sub-vada">
+                <h4 class="menu-subheading">Vada</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="plain-vada" data-item-name="Plain Vada" data-item-price="70">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/plain_vada_sambar_1796392695621.jpg"
+                          alt="Temporary AI photo of crispy Plain Vada with coconut chutney and sambar"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Plain Vada</h5>
+                        <p class="product-desc">Crisp golden urad dal medu vadas served with chutney and sambar.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹70</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Plain Vada">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 3: DOSA -->
+              <div class="menu-subsection" id="sub-dosa">
+                <h4 class="menu-subheading">Dosa</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="plain-dosa" data-item-name="Plain Dosa" data-item-price="70">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          alt="Temporary AI photo of crisp golden Plain Dosa with chutney and sambar"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Plain Dosa</h5>
+                        <p class="product-desc">Crisp golden fermented crepe served with chutney and hot sambar.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹70</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Plain Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="butter-dosa" data-item-name="Butter Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          alt="Temporary AI photo of golden Butter Dosa glistening with melted butter"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Butter Dosa</h5>
+                        <p class="product-desc">Crisp golden dosa roasted generously with rich melting butter.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Butter Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="cheese-dosa" data-item-name="Cheese Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/cheese_corn_dosa_1796392936957.jpg"
+                          alt="Temporary AI photo of crispy folded Cheese Dosa filled with melted cheese"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Cheese Dosa</h5>
+                        <p class="product-desc">Crisp folded dosa loaded with grated melted cheese inside.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Cheese Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="egg-dosa" data-item-name="Egg Dosa" data-item-price="100">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/spiced_egg_dosa_1796392937039.jpg"
+                          alt="Temporary AI photo of crispy Egg Dosa with spiced egg spread and pepper"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Egg Dosa</h5>
+                        <p class="product-desc">Crisp dosa griddled with spiced beaten egg and cracked black pepper.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹100</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Egg Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="masala-dosa" data-item-name="Masala Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/crispy_masala_dosa_1796392695611.jpg"
+                          alt="Temporary AI photo of crispy Masala Dosa with potato masala and chutneys"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Masala Dosa</h5>
+                        <p class="product-desc">Classic crisp dosa filled with turmeric-spiced potato onion masala.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Masala Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="onion-dosa" data-item-name="Onion Dosa" data-item-price="70">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/spiced_egg_dosa_1796392937039.jpg"
+                          alt="Temporary AI photo of crispy Onion Dosa topped with diced red onions and herbs"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Onion Dosa</h5>
+                        <p class="product-desc">Crisp dosa studded with finely chopped onions, chillies, and coriander.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹70</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Onion Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="ghee-karam-dosa" data-item-name="Ghee Karam Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/crispy_masala_dosa_1796392695611.jpg"
+                          alt="Temporary AI photo of crispy Ghee Karam Dosa with red spice paste and chutneys"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Ghee Karam Dosa</h5>
+                        <p class="product-desc">Crisp dosa brushed with fiery red karam spice paste and pure ghee.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Ghee Karam Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="corn-cheese-dosa" data-item-name="Corn & Cheese Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/cheese_corn_dosa_1796392936957.jpg"
+                          alt="Temporary AI photo of crispy Corn and Cheese Dosa stuffed with sweet corn and melted cheese"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Corn &amp; Cheese Dosa</h5>
+                        <p class="product-desc">Golden crisp dosa stuffed with sweet corn kernels and melted cheese.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Corn and Cheese Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="ghee-shakkar-dosa" data-item-name="Ghee Shakkar Dosa" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          alt="Temporary AI photo of crisp golden Ghee Shakkar Dosa glazed with ghee"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Ghee Shakkar Dosa</h5>
+                        <p class="product-desc">Warm sweet crisp dosa glazed with pure ghee and crunchy sugar.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Ghee Shakkar Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="nutella-dosa" data-item-name="Nutella Dosa" data-item-price="120">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/nutella_dosa_fold_1796392698172.jpg"
+                          alt="Temporary AI photo of crisp Nutella Dosa drizzled with chocolate hazelnut spread"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Nutella Dosa</h5>
+                        <p class="product-desc">Crisp folded sweet dosa layered and drizzled with rich Nutella.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹120</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Nutella Dosa">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 4: POORI -->
+              <div class="menu-subsection" id="sub-poori">
+                <h4 class="menu-subheading">Poori</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="aloo-poori" data-item-name="Aloo Poori" data-item-price="90">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/aloo_poori_plate_1796392696309.jpg"
+                          alt="Temporary AI photo of puffed Aloo Poori served with spiced potato curry"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Aloo Poori</h5>
+                        <p class="product-desc">Fluffy puffed wheat pooris served hot with spiced aloo bhaji.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹90</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Aloo Poori">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="halwa-poori" data-item-name="Halwa Poori" data-item-price="120">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/halwa_poori_plate_1796392938278.jpg"
+                          alt="Temporary AI photo of puffed Halwa Poori served with saffron suji halwa and nuts"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Halwa Poori</h5>
+                        <p class="product-desc">Warm puffed pooris paired with rich saffron-scented suji halwa.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹120</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Halwa Poori">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: LUNCH / DINNER -->
+          <div class="menu-column" id="column-lunch-dinner" aria-labelledby="heading-lunch-dinner">
+            <div class="menu-column-header">
+              <h3 class="menu-column-title" id="heading-lunch-dinner">Lunch/Dinner</h3>
+            </div>
+            <div class="menu-column-list">
+              <!-- SUBHEADING 1: BIRYANI -->
+              <div class="menu-subsection" id="sub-biryani">
+                <h4 class="menu-subheading">Biryani</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="chicken-biryani" data-item-name="Chicken Biryani" data-item-price="160">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
+                          alt="Temporary AI photo of Hyderabadi Chicken Biryani in a copper handi with raita"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Chicken Biryani</h5>
+                        <p class="product-desc">Fragrant basmati rice layered with spiced Hyderabadi chicken.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹160</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Chicken Biryani">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 2: NOODLES (VEG / EGG / CHICKEN) -->
+              <div class="menu-subsection" id="sub-noodles">
+                <h4 class="menu-subheading">Noodles (Veg / Egg / Chicken)</h4>
+                <div class="menu-sub-items">
+                  <article
+                    class="product-card"
+                    data-item-id="hakka-noodles"
+                    data-item-name="Hakka Noodles"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":110},{"key":"egg","label":"Egg","price":120},{"key":"chicken","label":"Chicken","price":130}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/hakka_noodles_bowl_1796392353119.jpg"
+                          alt="Temporary AI photo of steaming Hakka Noodles with vegetables and spring onions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Hakka Noodles</h5>
+                        <p class="product-tiers">Veg ₹110 · Egg ₹120 · Chicken ₹130</p>
+                        <div class="variant-switch" role="group" aria-label="Hakka Noodles option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹110</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Hakka Noodles">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    class="product-card"
+                    data-item-id="schezwan-noodles"
+                    data-item-name="Schezwan Noodles"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":120},{"key":"egg","label":"Egg","price":130},{"key":"chicken","label":"Chicken","price":140}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
+                          alt="Temporary AI photo of spicy red Schezwan Noodles with chillies and scallions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Schezwan Noodles</h5>
+                        <p class="product-tiers">Veg ₹120 · Egg ₹130 · Chicken ₹140</p>
+                        <div class="variant-switch" role="group" aria-label="Schezwan Noodles option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹120</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Schezwan Noodles">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    class="product-card"
+                    data-item-id="burnt-garlic-noodle"
+                    data-item-name="Burnt Garlic Noodle"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":130},{"key":"egg","label":"Egg","price":140},{"key":"chicken","label":"Chicken","price":150}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/burnt_garlic_noodles_1796392354958.jpg"
+                          alt="Temporary AI photo of Burnt Garlic Noodle topped with golden crispy garlic"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Burnt Garlic Noodle</h5>
+                        <p class="product-tiers">Veg ₹130 · Egg ₹140 · Chicken ₹150</p>
+                        <div class="variant-switch" role="group" aria-label="Burnt Garlic Noodle option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹130</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Burnt Garlic Noodle">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 3: RICE (VEG / EGG / CHICKEN) -->
+              <div class="menu-subsection" id="sub-rice">
+                <h4 class="menu-subheading">Rice (Veg / Egg / Chicken)</h4>
+                <div class="menu-sub-items">
+                  <article
+                    class="product-card"
+                    data-item-id="fried-rice"
+                    data-item-name="Fried Rice"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":120},{"key":"egg","label":"Egg","price":130},{"key":"chicken","label":"Chicken","price":140}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/chicken_fried_rice_1796314223325.jpg"
+                          alt="Temporary AI photo of steaming wok-tossed Fried Rice with spring onions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Fried Rice</h5>
+                        <p class="product-tiers">Veg ₹120 · Egg ₹130 · Chicken ₹140</p>
+                        <div class="variant-switch" role="group" aria-label="Fried Rice option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹120</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Fried Rice">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    class="product-card"
+                    data-item-id="schezuan-fried-rice"
+                    data-item-name="Schezuan Fried Rice"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":130},{"key":"egg","label":"Egg","price":140},{"key":"chicken","label":"Chicken","price":150}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/schezuan_fried_rice_1796392354772.jpg"
+                          alt="Temporary AI photo of spicy Schezuan Fried Rice with chillies and spring onions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Schezuan Fried Rice</h5>
+                        <p class="product-tiers">Veg ₹130 · Egg ₹140 · Chicken ₹150</p>
+                        <div class="variant-switch" role="group" aria-label="Schezuan Fried Rice option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹130</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Schezuan Fried Rice">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article
+                    class="product-card"
+                    data-item-id="burnt-garlic-rice"
+                    data-item-name="Burnt Garlic Rice"
+                    data-active-variant="veg"
+                    data-variants='[{"key":"veg","label":"Veg","price":140},{"key":"egg","label":"Egg","price":150},{"key":"chicken","label":"Chicken","price":160}]'
+                  >
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/burnt_garlic_rice_bowl_1796392935901.jpg"
+                          alt="Temporary AI photo of steaming Burnt Garlic Rice topped with crispy fried garlic and scallions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Burnt Garlic Rice</h5>
+                        <p class="product-tiers">Veg ₹140 · Egg ₹150 · Chicken ₹160</p>
+                        <div class="variant-switch" role="group" aria-label="Burnt Garlic Rice option">
+                          <button type="button" class="variant-btn" data-variant-key="veg" aria-pressed="true">Veg</button>
+                          <button type="button" class="variant-btn" data-variant-key="egg" aria-pressed="false">Egg</button>
+                          <button type="button" class="variant-btn" data-variant-key="chicken" aria-pressed="false">Chicken</button>
+                        </div>
+                        <div class="product-footer">
+                          <span class="product-price">₹140</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Burnt Garlic Rice">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 4: STARTERS -->
+              <div class="menu-subsection" id="sub-starters">
+                <h4 class="menu-subheading">Starters</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="chicken-65" data-item-name="Chicken 65" data-item-price="160">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/chicken_sixty_five_1796314222405.jpg"
+                          alt="Temporary AI photo of crispy Chicken 65 with curry leaves and green chillies"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Chicken 65</h5>
+                        <p class="product-desc">Crisp spiced boneless chicken tossed with curry leaves and chillies.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹160</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Chicken 65">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="veg-manchurian" data-item-name="Veg Manchurian" data-item-price="130">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/veg_manchurian_dry_1796392356111.jpg"
+                          alt="Temporary AI photo of crispy Veg Manchurian glazed with soy garlic sauce"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Veg Manchurian</h5>
+                        <p class="product-desc">Crispy vegetable dumplings tossed in savory soy-garlic glaze.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹130</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Veg Manchurian">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="chicken-manchurian" data-item-name="Chicken Manchurian" data-item-price="180">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/chicken_manchurian_plate_1796392355128.jpg"
+                          alt="Temporary AI photo of Indo-Chinese Chicken Manchurian with peppers and scallions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Chicken Manchurian</h5>
+                        <p class="product-desc">Tender chicken bites coated in dark soy, garlic, and pepper glaze.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹180</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Chicken Manchurian">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="garlic-chicken" data-item-name="Garlic Chicken" data-item-price="180">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
+                          alt="Temporary AI photo of Garlic Chicken glazed with roasted garlic chips and scallions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Garlic Chicken</h5>
+                        <p class="product-desc">Wok-seared chicken glazed with roasted garlic and cracked pepper.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹180</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Garlic Chicken">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="ginger-chicken" data-item-name="Ginger Chicken" data-item-price="180">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
+                          alt="Temporary AI photo of Ginger Chicken tossed with fresh ginger juliennes and scallions"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Ginger Chicken</h5>
+                        <p class="product-desc">Aromatic chicken stir-fried with fresh ginger juliennes and chillies.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹180</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Ginger Chicken">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- SUBHEADING 5: SANDWICHES -->
+              <div class="menu-subsection" id="sub-sandwiches">
+                <h4 class="menu-subheading">Sandwiches</h4>
+                <div class="menu-sub-items">
+                  <article class="product-card" data-item-id="veg-sandwich" data-item-name="Veg Sandwich" data-item-price="140">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/veg_sandwich_grilled_1796393395665.jpg"
+                          alt="Temporary AI photo of grilled Veg Sandwich with fresh vegetables and green chutney"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Veg Sandwich</h5>
+                        <p class="product-desc">Toasted café sandwich layered with crisp veggies, mint chutney, and cheese.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹140</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Veg Sandwich">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="product-card" data-item-id="chicken-sandwich" data-item-name="Chicken Sandwich" data-item-price="160">
+                    <div class="product-paper">
+                      <div class="product-media">
+                        <img
+                          src="/src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
+                          alt="Temporary AI photo of toasted Chicken Sandwich with spiced chicken and crisp lettuce"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                        />
+                        <div class="product-media-fallback" aria-hidden="true">
+                          <span>Temporary AI photo</span>
+                        </div>
+                      </div>
+                      <div class="product-body">
+                        <h5 class="product-title">Chicken Sandwich</h5>
+                        <p class="product-desc">Grilled bread filled with seasoned chicken, crisp greens, and creamy dressing.</p>
+                        <div class="product-footer">
+                          <span class="product-price">₹160</span>
+                          <div class="item-action">
+                            <button type="button" class="btn-order" aria-label="Order Chicken Sandwich">Order</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- PAGE 3: FIND US -->
+    <section class="page-view" id="page-find-us" data-page="find-us" aria-labelledby="find-us-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Find Us</p>
+          <h2 class="section-title" id="find-us-heading">Drop in on your way through.</h2>
+        </div>
+
+        <div class="find-grid">
+          <div class="find-card">
+            <div>
+              <p class="find-block-label">Address</p>
+              <address class="find-address">
+                Opposite to Moon Medical, Aziz Bagh<br />
+                Toli Chowki, Shaikpet, Hyderabad
+              </address>
+            </div>
+
+            <div>
+              <p class="find-block-label">Opening Hours</p>
+              <!-- REPLACE PLACEHOLDER: Update Mon–Sun hours to match your actual schedule -->
+              <table class="hours-table" aria-label="Weekly opening hours">
+                <tbody>
+                  <tr>
+                    <th scope="row">Monday</th>
+                    <td>7:30 AM – 10:30 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tuesday</th>
+                    <td>7:30 AM – 10:30 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Wednesday</th>
+                    <td>7:30 AM – 10:30 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Thursday</th>
+                    <td>7:30 AM – 10:30 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Friday</th>
+                    <td>7:30 AM – 10:30 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saturday</th>
+                    <td>8:00 AM – 11:00 PM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sunday</th>
+                    <td>8:00 AM – 11:00 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <p class="find-block-label">Talk to Us</p>
+              <div class="contact-links">
+                <!-- REPLACE PLACEHOLDER: Swap href="#" with your Google Maps share URL -->
+                <a class="btn btn-primary" href="#" aria-label="Get directions to Chalte Chalte Cafe on Google Maps">
+                  Get Directions
+                </a>
+                <!-- REPLACE PLACEHOLDER: Replace +91XXXXXXXXXX with your phone number -->
+                <a class="btn btn-secondary" href="tel:+91XXXXXXXXXX" aria-label="Call Chalte Chalte Cafe">
+                  Call +91 XXXXX XXXXX
+                </a>
+                <!-- REPLACE PLACEHOLDER: Replace 91XXXXXXXXXX with your WhatsApp number -->
+                <a class="btn btn-secondary" href="https://wa.me/91XXXXXXXXXX" aria-label="Chat with Chalte Chalte Cafe on WhatsApp">
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-embed" role="region" aria-label="Chalte Chalte Cafe location map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d237.9493953762341!2d78.40550355435674!3d17.402651509746036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1796316135709!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Chalte Chalte Cafe</p>
+      <!-- REPLACE PLACEHOLDER: Update phone and WhatsApp -->
+      <p class="footer-contact">
+        Opposite to Moon Medical, Aziz Bagh, Toli Chowki, Shaikpet, Hyderabad<br />
+        <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a> ·
+        <a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a>
+      </p>
+      <p class="footer-note">Made with care</p>
+      <p class="footer-credit">Made By Homam Fazal</p>
+    </div>
+  </footer>
+
+  <!-- BOTTOM PULL-UP CART BAR -->
+  <div class="cart-bar" id="cart-bar" role="region" aria-label="Cart summary" aria-live="polite">
+    <div class="container cart-bar-inner">
+      <div class="cart-bar-summary">
+        <span class="cart-bar-count" id="cart-bar-count">0 items</span>
+        <span aria-hidden="true">·</span>
+        <span class="cart-bar-total" id="cart-bar-total">₹0</span>
+      </div>
+      <button type="button" class="btn btn-primary cart-bar-btn" id="open-checkout-btn">
+        Proceed to Check Out and Delivery
+      </button>
+    </div>
+  </div>
+
+  <!-- CHECK OUT & DELIVERY MODAL -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+      <div class="modal-head">
+        <h3 class="modal-title" id="checkout-modal-title">Check Out &amp; Delivery</h3>
+        <button type="button" class="modal-close" id="close-checkout-btn" aria-label="Close checkout">×</button>
+      </div>
+
+      <div class="fulfillment-switch" role="group" aria-label="Order fulfillment method">
+        <button type="button" class="fulfillment-btn" data-fulfillment="pickup" aria-pressed="true">Counter Pickup</button>
+        <button type="button" class="fulfillment-btn" data-fulfillment="delivery" aria-pressed="false">Local Delivery</button>
+      </div>
+
+      <ul class="order-lines" id="order-lines"></ul>
+
+      <div class="order-total-row">
+        <span>Total</span>
+        <span id="order-total-amount">₹0</span>
+      </div>
+
+      <div class="order-fields">
+        <label class="order-label">
+          Your Name
+          <input class="order-input" id="order-customer-name" type="text" placeholder="e.g. Kabir" autocomplete="name" />
+        </label>
+        <label class="order-label">
+          Phone Number
+          <input class="order-input" id="order-customer-phone" type="tel" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" />
+        </label>
+        <label class="order-label" id="delivery-address-field" hidden>
+          Delivery Address (around Toli Chowki / Shaikpet)
+          <input class="order-input" id="order-delivery-address" type="text" placeholder="House / Flat no., street, landmark" autocomplete="street-address" />
+        </label>
+        <label class="order-label">
+          Note (optional)
+          <input class="order-input" id="order-note" type="text" placeholder="e.g. Less sugar, extra ginger" />
+        </label>
+      </div>
+
+      <div class="order-actions">
+        <!-- REPLACE PLACEHOLDER: Update 91XXXXXXXXXX in the script below with your WhatsApp number -->
+        <a
+          class="btn btn-primary"
+          id="whatsapp-order-link"
+          href="https://wa.me/91XXXXXXXXXX"
+          aria-disabled="true"
+          aria-label="Send order on WhatsApp"
+        >
+          Order on WhatsApp
+        </a>
+        <button type="button" class="btn btn-secondary" id="copy-order-btn" disabled>
+          Copy Order Text
+        </button>
+      </div>
+
+      <div class="order-secondary-row">
+        <p class="order-status" id="order-status" aria-live="polite"></p>
+        <button type="button" class="order-clear-btn" id="clear-order-btn">Clear cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // REPLACE PLACEHOLDER: Set your 10-digit Indian WhatsApp number with 91 prefix (no + or spaces)
+      const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+
+      const orderMap = new Map();
+      let fulfillmentMode = 'pickup';
+
+      const cards = document.querySelectorAll('.product-card');
+      const cartBarEl = document.getElementById('cart-bar');
+      const cartBarCountEl = document.getElementById('cart-bar-count');
+      const cartBarTotalEl = document.getElementById('cart-bar-total');
+      const openCheckoutBtnEl = document.getElementById('open-checkout-btn');
+      const checkoutModalEl = document.getElementById('checkout-modal');
+      const closeCheckoutBtnEl = document.getElementById('close-checkout-btn');
+      const fulfillmentBtns = document.querySelectorAll('.fulfillment-btn');
+      const deliveryAddressFieldEl = document.getElementById('delivery-address-field');
+      const deliveryAddressInputEl = document.getElementById('order-delivery-address');
+
+      const orderLinesEl = document.getElementById('order-lines');
+      const totalAmountEl = document.getElementById('order-total-amount');
+      const clearBtnEl = document.getElementById('clear-order-btn');
+      const whatsappLinkEl = document.getElementById('whatsapp-order-link');
+      const copyBtnEl = document.getElementById('copy-order-btn');
+      const nameInputEl = document.getElementById('order-customer-name');
+      const phoneInputEl = document.getElementById('order-customer-phone');
+      const noteInputEl = document.getElementById('order-note');
+      const statusEl = document.getElementById('order-status');
+
+      function buildOrderText() {
+        const modeLabel = fulfillmentMode === 'delivery' ? 'Local Delivery' : 'Counter Pickup';
+        const lines = [`Hello Chalte Chalte Cafe, I would like to place a ${modeLabel} order:`];
+        let total = 0;
+        orderMap.forEach((item) => {
+          const subtotal = item.price * item.qty;
+          total += subtotal;
+          lines.push(`- ${item.qty}x ${item.name} (₹${subtotal})`);
+        });
+        lines.push(`Total: ₹${total}`);
+        const name = nameInputEl.value.trim();
+        const phone = phoneInputEl.value.trim();
+        const address = deliveryAddressInputEl.value.trim();
+        const note = noteInputEl.value.trim();
+        if (name) lines.push(`Name: ${name}`);
+        if (phone) lines.push(`Phone: ${phone}`);
+        if (fulfillmentMode === 'delivery' && address) lines.push(`Delivery Address: ${address}`);
+        if (note) lines.push(`Note: ${note}`);
+        return lines.join('\n');
+      }
+
+      function createStepper(item, qty, compact) {
+        const stepper = document.createElement('div');
+        stepper.className = 'qty-stepper';
+        stepper.setAttribute('role', 'group');
+        stepper.setAttribute('aria-label', `${item.name} quantity`);
+
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.className = 'qty-btn';
+        decBtn.setAttribute('aria-label', `Decrease quantity of ${item.name}`);
+        decBtn.textContent = '−';
+        decBtn.addEventListener('click', () => updateQtyById(item.id, -1));
+
+        const valSpan = document.createElement('span');
+        valSpan.className = 'qty-value';
+        valSpan.textContent = String(qty);
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.className = 'qty-btn';
+        incBtn.setAttribute('aria-label', `Increase quantity of ${item.name}`);
+        incBtn.textContent = '+';
+        incBtn.addEventListener('click', () => updateQtyById(item.id, 1));
+
+        stepper.append(decBtn, valSpan, incBtn);
+        return stepper;
+      }
+
+      function getCardVariants(card) {
+        if (!card.dataset.variants) return null;
+        try {
+          return JSON.parse(card.dataset.variants);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getCardActiveItem(card) {
+        const baseId = card.dataset.itemId;
+        const baseName = card.dataset.itemName;
+        const variants = getCardVariants(card);
+        if (variants && variants.length > 0) {
+          const activeKey = card.dataset.activeVariant || variants[0].key;
+          const selected = variants.find((v) => v.key === activeKey) || variants[0];
+          return {
+            id: `${baseId}-${selected.key}`,
+            name: `${baseName} (${selected.label})`,
+            price: Number(selected.price)
+          };
+        }
+        return {
+          id: baseId,
+          name: baseName,
+          price: Number(card.dataset.itemPrice)
+        };
+      }
+
+      function findItemDefinitionById(itemId) {
+        for (const card of cards) {
+          const baseId = card.dataset.itemId;
+          const baseName = card.dataset.itemName;
+          const variants = getCardVariants(card);
+          if (variants && variants.length > 0) {
+            for (const v of variants) {
+              if (`${baseId}-${v.key}` === itemId) {
+                return { id: itemId, name: `${baseName} (${v.label})`, price: Number(v.price) };
+              }
+            }
+          } else if (baseId === itemId) {
+            return { id: itemId, name: baseName, price: Number(card.dataset.itemPrice) };
+          }
+        }
+        return null;
+      }
+
+      function renderCardControl(card) {
+        const actionEl = card.querySelector('.item-action');
+        const priceEl = card.querySelector('.product-price');
+        const activeItem = getCardActiveItem(card);
+        const existing = orderMap.get(activeItem.id);
+        const qty = existing ? existing.qty : 0;
+
+        if (priceEl) {
+          priceEl.textContent = `₹${activeItem.price}`;
+        }
+
+        actionEl.innerHTML = '';
+        if (qty <= 0) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-order';
+          btn.setAttribute('aria-label', `Order ${activeItem.name}`);
+          btn.textContent = 'Order';
+          btn.addEventListener('click', () => updateQtyById(activeItem.id, 1));
+          actionEl.appendChild(btn);
+          return;
+        }
+
+        actionEl.appendChild(createStepper(activeItem, qty, false));
+      }
+
+      function refreshAllCards() {
+        cards.forEach((card) => renderCardControl(card));
+      }
+
+      function renderCartState() {
+        let itemCount = 0;
+        let total = 0;
+
+        orderLinesEl.innerHTML = '';
+        orderMap.forEach((item) => {
+          const subtotal = item.price * item.qty;
+          itemCount += item.qty;
+          total += subtotal;
+
+          const li = document.createElement('li');
+          li.className = 'order-line';
+
+          const left = document.createElement('div');
+          left.className = 'order-line-left';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'order-line-name';
+          nameSpan.textContent = item.name;
+          const unitSpan = document.createElement('span');
+          unitSpan.className = 'order-line-unit';
+          unitSpan.textContent = `₹${item.price} each`;
+          left.append(nameSpan, unitSpan);
+
+          const right = document.createElement('div');
+          right.className = 'order-line-right';
+          const stepper = createStepper(item, item.qty, true);
+          const priceSpan = document.createElement('span');
+          priceSpan.className = 'order-line-price';
+          priceSpan.textContent = `₹${subtotal}`;
+          right.append(stepper, priceSpan);
+
+          li.append(left, right);
+          orderLinesEl.appendChild(li);
+        });
+
+        const hasItems = itemCount > 0;
+        cartBarCountEl.textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
+        cartBarTotalEl.textContent = `₹${total}`;
+        cartBarEl.classList.toggle('is-visible', hasItems);
+        document.body.classList.toggle('has-cart-bar', hasItems);
+
+        totalAmountEl.textContent = `₹${total}`;
+        whatsappLinkEl.setAttribute('aria-disabled', hasItems ? 'false' : 'true');
+        whatsappLinkEl.href = hasItems
+          ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`
+          : `https://wa.me/${WHATSAPP_NUMBER}`;
+        copyBtnEl.disabled = !hasItems;
+
+        if (!hasItems && !checkoutModalEl.hidden) {
+          closeCheckoutModal();
+        }
+      }
+
+      function updateQtyById(id, delta) {
+        const existing = orderMap.get(id);
+        const def = existing || findItemDefinitionById(id);
+        if (!def) return;
+        const nextQty = (existing ? existing.qty : 0) + delta;
+
+        if (nextQty <= 0) {
+          orderMap.delete(id);
+        } else {
+          orderMap.set(id, { id: def.id, name: def.name, price: def.price, qty: nextQty });
+        }
+
+        statusEl.textContent = '';
+        refreshAllCards();
+        renderCartState();
+      }
+
+      function openCheckoutModal() {
+        if (orderMap.size === 0) return;
+        checkoutModalEl.hidden = false;
+        closeCheckoutBtnEl.focus();
+      }
+
+      function closeCheckoutModal() {
+        checkoutModalEl.hidden = true;
+      }
+
+      cards.forEach((card) => {
+        const variantBtns = card.querySelectorAll('.variant-btn');
+        variantBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            card.dataset.activeVariant = btn.dataset.variantKey;
+            variantBtns.forEach((other) => {
+              other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+            });
+            renderCardControl(card);
+          });
+        });
+        renderCardControl(card);
+      });
+
+      openCheckoutBtnEl.addEventListener('click', openCheckoutModal);
+      closeCheckoutBtnEl.addEventListener('click', closeCheckoutModal);
+
+      checkoutModalEl.addEventListener('click', (event) => {
+        if (event.target === checkoutModalEl) {
+          closeCheckoutModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !checkoutModalEl.hidden) {
+          closeCheckoutModal();
+        }
+      });
+
+      fulfillmentBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fulfillmentMode = btn.dataset.fulfillment === 'delivery' ? 'delivery' : 'pickup';
+          fulfillmentBtns.forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          deliveryAddressFieldEl.hidden = fulfillmentMode !== 'delivery';
+          if (orderMap.size > 0) {
+            whatsappLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`;
+          }
+        });
+      });
+
+      clearBtnEl.addEventListener('click', () => {
+        orderMap.clear();
+        refreshAllCards();
+        statusEl.textContent = '';
+        renderCartState();
+      });
+
+      [nameInputEl, phoneInputEl, deliveryAddressInputEl, noteInputEl].forEach((input) => {
+        input.addEventListener('input', () => {
+          if (orderMap.size > 0) {
+            whatsappLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`;
+          }
+        });
+      });
+
+      copyBtnEl.addEventListener('click', () => {
+        if (orderMap.size === 0) return;
+        const text = buildOrderText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => { statusEl.textContent = 'Order copied to clipboard.'; },
+            () => { statusEl.textContent = 'Ready to order on WhatsApp.'; }
+          );
+        } else {
+          statusEl.textContent = 'Ready to order on WhatsApp.';
+        }
+      });
+
+      renderCartState();
+
+      // Home Story Scroll Slide-In
+      const heroRevealEl = document.getElementById('hero-reveal');
+      const heroStoryEl = document.getElementById('home-story');
+      const heroScrollCueEl = document.getElementById('hero-scroll-cue');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function revealHeroStoryIfVisible() {
+        if (!heroRevealEl || !heroStoryEl) return;
+        if (prefersReducedMotion) {
+          heroRevealEl.classList.add('is-visible');
+          return;
+        }
+        const rect = heroStoryEl.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.88) {
+          heroRevealEl.classList.add('is-visible');
+        }
+      }
+
+      if (heroScrollCueEl && heroStoryEl) {
+        heroScrollCueEl.addEventListener('click', (event) => {
+          event.preventDefault();
+          heroStoryEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        });
+      }
+
+      if (heroRevealEl && heroStoryEl) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          heroRevealEl.classList.add('is-visible');
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  heroRevealEl.classList.add('is-visible');
+                }
+              });
+            },
+            { threshold: 0.14 }
+          );
+          revealObserver.observe(heroStoryEl);
+          window.addEventListener('scroll', revealHeroStoryIfVisible, { passive: true });
+        }
+      }
+
+      // Separate Page Router (#home, #order, #find-us)
+      const pages = document.querySelectorAll('.page-view');
+      const navLinks = document.querySelectorAll('.header-nav a[data-page-link]');
+      const pageTitles = {
+        home: 'Chalte Chalte Cafe — Your Chai-Stop on the Way',
+        order: 'Order — Chalte Chalte Cafe',
+        'find-us': 'Find Us — Chalte Chalte Cafe'
+      };
+
+      function getPageFromHash() {
+        const raw = window.location.hash.replace(/^#/, '');
+        return Object.prototype.hasOwnProperty.call(pageTitles, raw) ? raw : 'home';
+      }
+
+      function showPage(pageName, shouldScroll) {
+        pages.forEach((section) => {
+          section.hidden = section.dataset.page !== pageName;
+        });
+
+        navLinks.forEach((link) => {
+          if (link.dataset.pageLink === pageName) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        document.title = pageTitles[pageName] || pageTitles.home;
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        if (pageName === 'home' && heroRevealEl) {
+          if (prefersReducedMotion || window.scrollY > 40) {
+            revealHeroStoryIfVisible();
+          } else {
+            heroRevealEl.classList.remove('is-visible');
+            requestAnimationFrame(revealHeroStoryIfVisible);
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-page-link]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const targetPage = link.dataset.pageLink;
+          if (!targetPage) return;
+          event.preventDefault();
+          if (window.location.hash !== `#${targetPage}`) {
+            window.location.hash = targetPage;
+          } else {
+            showPage(targetPage, true);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        showPage(getPageFromHash(), true);
+      });
+
+      showPage(getPageFromHash(), false);
+
+      // Theme Toggle (Light / Dark Mode)
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      const moonIcon = document.getElementById('theme-icon-moon');
+      const sunIcon = document.getElementById('theme-icon-sun');
+
+      function syncThemeUI() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+        moonIcon.hidden = isDark;
+        sunIcon.hidden = !isDark;
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('chalte_theme', nextTheme);
+        } catch (e) {}
+        syncThemeUI();
+      });
+
+      syncThemeUI();
+    })();
+  </script>
+</body>
+</html>
