@@ -163,7 +163,80 @@
     }
 
     main {
+      position: relative;
+      z-index: 1;
       flex: 1 0 auto;
+    }
+
+    /* Ambient Living Chai-Stop Background */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    .ambient-orb-1 {
+      width: clamp(320px, 46vw, 640px);
+      height: clamp(320px, 46vw, 640px);
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, var(--photo-glow-1) 0%, transparent 70%);
+      animation: orbDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-2 {
+      width: clamp(300px, 44vw, 600px);
+      height: clamp(300px, 44vw, 600px);
+      bottom: -14%;
+      right: -10%;
+      background: radial-gradient(circle, var(--photo-glow-2) 0%, transparent 70%);
+      animation: orbDriftB 31s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-3 {
+      width: clamp(240px, 34vw, 460px);
+      height: clamp(240px, 34vw, 460px);
+      top: 42%;
+      left: 52%;
+      background: radial-gradient(circle, var(--photo-glow-1) 0%, transparent 72%);
+      opacity: 0.5;
+      animation: orbDriftC 36s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(10vw, 8vh, 0) scale(1.08); }
+      100% { transform: translate3d(4vw, 16vh, 0) scale(0.95); }
+    }
+
+    @keyframes orbDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-11vw, -9vh, 0) scale(1.1); }
+      100% { transform: translate3d(-4vw, -15vh, 0) scale(0.96); }
+    }
+
+    @keyframes orbDriftC {
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+      50% { transform: translate3d(calc(-50% - 9vw), calc(-50% + 7vh), 0) scale(1.12); }
+      100% { transform: translate3d(calc(-50% + 7vw), calc(-50% - 8vh), 0) scale(1); }
     }
 
     [hidden] {
@@ -215,6 +288,8 @@
 
     /* Header */
     .site-header {
+      position: relative;
+      z-index: 2;
       border-bottom: 1px solid var(--border-hairline);
       background-color: var(--bg-cream);
     }
@@ -360,6 +435,9 @@
     }
 
     .hero-peek {
+      --peek-x: 0px;
+      --peek-y: 0px;
+      --peek-rot: 0deg;
       position: absolute;
       z-index: 1;
       pointer-events: none;
@@ -368,40 +446,56 @@
       width: clamp(136px, 36vw, 180px);
       height: auto;
       filter: drop-shadow(0 16px 28px var(--paper-shadow));
-      transition: transform 750ms var(--ease-out), opacity 600ms var(--ease-out);
       will-change: transform;
+      transform: translate3d(var(--peek-x), var(--peek-y), 0) rotate(var(--peek-rot));
+    }
+
+    @keyframes peekSwayA {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -7px; }
+    }
+
+    @keyframes peekSwayB {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: 7px; }
     }
 
     .hero-peek-tl {
       top: -34px;
       left: -46px;
       width: clamp(128px, 34vw, 170px);
-      transform: rotate(14deg);
+      --peek-rot: 14deg;
+      animation: peekSwayA 7.2s ease-in-out infinite;
     }
 
     .hero-peek-tr {
       top: -40px;
       right: -48px;
-      transform: rotate(-12deg);
+      --peek-rot: -12deg;
+      animation: peekSwayB 8.4s ease-in-out infinite;
     }
 
     .hero-peek-bl {
       bottom: -44px;
       left: -50px;
-      transform: rotate(16deg);
+      --peek-rot: 16deg;
+      animation: peekSwayB 7.8s ease-in-out infinite;
     }
 
     .hero-peek-br {
       bottom: -42px;
       right: -44px;
-      transform: rotate(-11deg);
+      --peek-rot: -11deg;
+      animation: peekSwayA 8.9s ease-in-out infinite;
     }
 
     .hero-peek-ml {
       display: none;
       top: 44%;
       left: -96px;
-      transform: translateY(-50%) rotate(18deg);
+      --peek-y: -50%;
+      --peek-rot: 18deg;
+      animation: peekSwayA 9.4s ease-in-out infinite;
     }
 
     @media (min-width: 640px) {
@@ -1554,6 +1648,8 @@
 
     /* 6. Footer (Centered Sign-Off) */
     .site-footer {
+      position: relative;
+      z-index: 1;
       border-top: 1px solid var(--border-hairline);
       background-color: var(--footer-bg);
       color: var(--footer-text);
@@ -1710,6 +1806,15 @@
         transform: none;
       }
 
+      .ambient-orb,
+      .hero-peek {
+        animation: none !important;
+      }
+
+      .ambient-canvas {
+        display: none;
+      }
+
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
       }
@@ -1718,6 +1823,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <canvas class="ambient-canvas" id="ambient-canvas"></canvas>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -1753,7 +1864,7 @@
       <div class="hero-stage-wrap">
         <img
           class="hero-peek hero-peek-tl"
-          src="/src/assets/images/peek_chai_cup_nobg.png"
+          src="./src/assets/images/peek_chai_cup_nobg.png"
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -1761,7 +1872,7 @@
         />
         <img
           class="hero-peek hero-peek-tr"
-          src="/src/assets/images/peek_vada_plate_nobg.png"
+          src="./src/assets/images/peek_vada_plate_nobg.png"
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -1769,7 +1880,7 @@
         />
         <img
           class="hero-peek hero-peek-ml"
-          src="/src/assets/images/peek_masala_dosa_nobg.png"
+          src="./src/assets/images/peek_masala_dosa_nobg.png"
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -1777,7 +1888,7 @@
         />
         <img
           class="hero-peek hero-peek-bl"
-          src="/src/assets/images/peek_noodles_bowl_nobg.png"
+          src="./src/assets/images/peek_noodles_bowl_nobg.png"
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -1785,7 +1896,7 @@
         />
         <img
           class="hero-peek hero-peek-br"
-          src="/src/assets/images/peek_biryani_handi_nobg.png"
+          src="./src/assets/images/peek_biryani_handi_nobg.png"
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -1874,7 +1985,7 @@
               <div class="highlight-track" id="highlight-track">
                 <figure class="highlight-slide" aria-hidden="false">
                   <img
-                    src="/src/assets/images/zafrani_chai_cup_1796314222262.jpg"
+                    src="./src/assets/images/zafrani_chai_cup_1796314222262.jpg"
                     alt="Irani Chai served hot in a ceramic cup and saucer"
                     referrerPolicy="no-referrer"
                   />
@@ -1889,7 +2000,7 @@
 
                 <figure class="highlight-slide" aria-hidden="true">
                   <img
-                    src="/src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
+                    src="./src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
                     alt="Hyderabadi Chicken Biryani in a copper handi with raita"
                     referrerPolicy="no-referrer"
                   />
@@ -1904,7 +2015,7 @@
 
                 <figure class="highlight-slide" aria-hidden="true">
                   <img
-                    src="/src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
+                    src="./src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
                     alt="Spicy Schezwan Noodles garnished with spring onions"
                     referrerPolicy="no-referrer"
                   />
@@ -1919,7 +2030,7 @@
 
                 <figure class="highlight-slide" aria-hidden="true">
                   <img
-                    src="/src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
+                    src="./src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
                     alt="Grilled Chicken Sandwich served on a ceramic plate"
                     referrerPolicy="no-referrer"
                   />
@@ -1969,7 +2080,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/plain_idli_plate_1796392694411.jpg"
+                          src="./src/assets/images/plain_idli_plate_1796392694411.jpg"
                           alt="Temporary AI photo of soft steamed Plain Idli with chutney and sambar"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -1996,7 +2107,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/ghee_karam_podi_idli_1796392695844.jpg"
+                          src="./src/assets/images/ghee_karam_podi_idli_1796392695844.jpg"
                           alt="Temporary AI photo of Ghee Karam Podi Idli coated in red podi and ghee"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2023,7 +2134,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/plain_idli_plate_1796392694411.jpg"
+                          src="./src/assets/images/plain_idli_plate_1796392694411.jpg"
                           alt="Temporary AI photo of steaming Butter Idli topped with butter, chutney, and sambar"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2056,7 +2167,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/plain_vada_sambar_1796392695621.jpg"
+                          src="./src/assets/images/plain_vada_sambar_1796392695621.jpg"
                           alt="Temporary AI photo of crispy Plain Vada with coconut chutney and sambar"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2089,7 +2200,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          src="./src/assets/images/golden_butter_dosa_1796392936287.jpg"
                           alt="Temporary AI photo of crisp golden Plain Dosa with chutney and sambar"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2116,7 +2227,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          src="./src/assets/images/golden_butter_dosa_1796392936287.jpg"
                           alt="Temporary AI photo of golden Butter Dosa glistening with melted butter"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2143,7 +2254,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/cheese_corn_dosa_1796392936957.jpg"
+                          src="./src/assets/images/cheese_corn_dosa_1796392936957.jpg"
                           alt="Temporary AI photo of crispy folded Cheese Dosa filled with melted cheese"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2170,7 +2281,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/spiced_egg_dosa_1796392937039.jpg"
+                          src="./src/assets/images/spiced_egg_dosa_1796392937039.jpg"
                           alt="Temporary AI photo of crispy Egg Dosa with spiced egg spread and pepper"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2197,7 +2308,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/crispy_masala_dosa_1796392695611.jpg"
+                          src="./src/assets/images/crispy_masala_dosa_1796392695611.jpg"
                           alt="Temporary AI photo of crispy Masala Dosa with potato masala and chutneys"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2224,7 +2335,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/spiced_egg_dosa_1796392937039.jpg"
+                          src="./src/assets/images/spiced_egg_dosa_1796392937039.jpg"
                           alt="Temporary AI photo of crispy Onion Dosa topped with diced red onions and herbs"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2251,7 +2362,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/crispy_masala_dosa_1796392695611.jpg"
+                          src="./src/assets/images/crispy_masala_dosa_1796392695611.jpg"
                           alt="Temporary AI photo of crispy Ghee Karam Dosa with red spice paste and chutneys"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2278,7 +2389,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/cheese_corn_dosa_1796392936957.jpg"
+                          src="./src/assets/images/cheese_corn_dosa_1796392936957.jpg"
                           alt="Temporary AI photo of crispy Corn and Cheese Dosa stuffed with sweet corn and melted cheese"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2305,7 +2416,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/golden_butter_dosa_1796392936287.jpg"
+                          src="./src/assets/images/golden_butter_dosa_1796392936287.jpg"
                           alt="Temporary AI photo of crisp golden Ghee Shakkar Dosa glazed with ghee"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2332,7 +2443,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/nutella_dosa_fold_1796392698172.jpg"
+                          src="./src/assets/images/nutella_dosa_fold_1796392698172.jpg"
                           alt="Temporary AI photo of crisp Nutella Dosa drizzled with chocolate hazelnut spread"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2365,7 +2476,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/aloo_poori_plate_1796392696309.jpg"
+                          src="./src/assets/images/aloo_poori_plate_1796392696309.jpg"
                           alt="Temporary AI photo of puffed Aloo Poori served with spiced potato curry"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2392,7 +2503,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/halwa_poori_plate_1796392938278.jpg"
+                          src="./src/assets/images/halwa_poori_plate_1796392938278.jpg"
                           alt="Temporary AI photo of puffed Halwa Poori served with saffron suji halwa and nuts"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2433,7 +2544,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
+                          src="./src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
                           alt="Temporary AI photo of Hyderabadi Chicken Biryani in a copper handi with raita"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2472,7 +2583,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/hakka_noodles_bowl_1796392353119.jpg"
+                          src="./src/assets/images/hakka_noodles_bowl_1796392353119.jpg"
                           alt="Temporary AI photo of steaming Hakka Noodles with vegetables and spring onions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2510,7 +2621,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
+                          src="./src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
                           alt="Temporary AI photo of spicy red Schezwan Noodles with chillies and scallions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2548,7 +2659,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/burnt_garlic_noodles_1796392354958.jpg"
+                          src="./src/assets/images/burnt_garlic_noodles_1796392354958.jpg"
                           alt="Temporary AI photo of Burnt Garlic Noodle topped with golden crispy garlic"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2592,7 +2703,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/chicken_fried_rice_1796314223325.jpg"
+                          src="./src/assets/images/chicken_fried_rice_1796314223325.jpg"
                           alt="Temporary AI photo of steaming wok-tossed Fried Rice with spring onions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2630,7 +2741,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/schezuan_fried_rice_1796392354772.jpg"
+                          src="./src/assets/images/schezuan_fried_rice_1796392354772.jpg"
                           alt="Temporary AI photo of spicy Schezuan Fried Rice with chillies and spring onions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2668,7 +2779,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/burnt_garlic_rice_bowl_1796392935901.jpg"
+                          src="./src/assets/images/burnt_garlic_rice_bowl_1796392935901.jpg"
                           alt="Temporary AI photo of steaming Burnt Garlic Rice topped with crispy fried garlic and scallions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2706,7 +2817,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/chicken_sixty_five_1796314222405.jpg"
+                          src="./src/assets/images/chicken_sixty_five_1796314222405.jpg"
                           alt="Temporary AI photo of crispy Chicken 65 with curry leaves and green chillies"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2733,7 +2844,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/veg_manchurian_dry_1796392356111.jpg"
+                          src="./src/assets/images/veg_manchurian_dry_1796392356111.jpg"
                           alt="Temporary AI photo of crispy Veg Manchurian glazed with soy garlic sauce"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2760,7 +2871,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/chicken_manchurian_plate_1796392355128.jpg"
+                          src="./src/assets/images/chicken_manchurian_plate_1796392355128.jpg"
                           alt="Temporary AI photo of Indo-Chinese Chicken Manchurian with peppers and scallions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2787,7 +2898,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
+                          src="./src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
                           alt="Temporary AI photo of Garlic Chicken glazed with roasted garlic chips and scallions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2814,7 +2925,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
+                          src="./src/assets/images/garlic_ginger_chicken_1796392935895.jpg"
                           alt="Temporary AI photo of Ginger Chicken tossed with fresh ginger juliennes and scallions"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2847,7 +2958,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/veg_sandwich_grilled_1796393395665.jpg"
+                          src="./src/assets/images/veg_sandwich_grilled_1796393395665.jpg"
                           alt="Temporary AI photo of grilled Veg Sandwich with fresh vegetables and green chutney"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -2874,7 +2985,7 @@
                     <div class="product-paper">
                       <div class="product-media">
                         <img
-                          src="/src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
+                          src="./src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
                           alt="Temporary AI photo of toasted Chicken Sandwich with spiced chicken and crisp lettuce"
                           referrerPolicy="no-referrer"
                           loading="lazy"
@@ -3612,6 +3723,164 @@
 
         goToSlide(0);
         startAutoSlide();
+      }
+
+      // Ambient Background Motion (Chai Steam Wisps, Sunlit Motes & Hero Dish Parallax)
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const heroWrapEl = document.querySelector('.hero-stage-wrap');
+      const peekEls = document.querySelectorAll('.hero-peek');
+
+      if (!prefersReducedMotion && ambientCanvas && ambientCanvas.getContext) {
+        const ctx = ambientCanvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rafId = null;
+        let scrollOffset = window.scrollY || 0;
+        let targetPointerX = 0;
+        let targetPointerY = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+
+        const motes = Array.from({ length: 24 }, (_, idx) => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.2 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.00018,
+          vy: -(0.00012 + Math.random() * 0.00024),
+          phase: Math.random() * Math.PI * 2,
+          warmth: idx % 3 === 0 ? 'terracotta' : 'gold',
+          alpha: 0.14 + Math.random() * 0.24
+        }));
+
+        const wisps = Array.from({ length: 5 }, (_, idx) => ({
+          xFrac: 0.12 + idx * 0.19,
+          yFrac: Math.random(),
+          amp: 18 + Math.random() * 22,
+          speed: 0.00025 + Math.random() * 0.0002,
+          freq: 0.012 + Math.random() * 0.008,
+          phase: Math.random() * Math.PI * 2,
+          len: 130 + Math.random() * 90,
+          width: 14 + Math.random() * 14
+        }));
+
+        function resizeCanvas() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          ambientCanvas.width = Math.floor(width * dpr);
+          ambientCanvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function tickAtmosphere(timeMs) {
+          const t = timeMs * 0.001;
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+          pointerX += (targetPointerX - pointerX) * 0.06;
+          pointerY += (targetPointerY - pointerY) * 0.06;
+
+          ctx.clearRect(0, 0, width, height);
+
+          // 1. Gentle rising chai-steam wisps (cross-browser soft gradient puffs)
+          const steamRgb = isDark ? '245, 237, 224' : '196, 98, 63';
+          const peakAlpha = isDark ? 0.022 : 0.018;
+          for (let i = 0; i < wisps.length; i++) {
+            const w = wisps[i];
+            w.yFrac -= w.speed;
+            if (w.yFrac < -0.35) w.yFrac = 1.25;
+
+            const baseX = w.xFrac * width + pointerX * (i % 2 === 0 ? 14 : -12);
+            const baseY = ((w.yFrac * height - scrollOffset * 0.08) % (height * 1.6) + height * 1.6) % (height * 1.6) - height * 0.2;
+
+            const puffs = 7;
+            for (let s = 0; s < puffs; s++) {
+              const p = s / (puffs - 1);
+              const envelope = Math.sin(p * Math.PI);
+              const py = baseY - p * w.len;
+              const px = baseX + Math.sin(t * 0.65 + w.phase + p * 3.8) * w.amp * p;
+              const radius = w.width * (1.1 + p * 1.6);
+              const a = (peakAlpha * envelope).toFixed(4);
+
+              const radGrad = ctx.createRadialGradient(px, py, 0, px, py, radius);
+              radGrad.addColorStop(0, `rgba(${steamRgb}, ${a})`);
+              radGrad.addColorStop(1, `rgba(${steamRgb}, 0)`);
+
+              ctx.beginPath();
+              ctx.arc(px, py, radius, 0, Math.PI * 2);
+              ctx.fillStyle = radGrad;
+              ctx.fill();
+            }
+          }
+
+          // 2. Warm sunlit dust motes drifting in café window light
+          ctx.save();
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            m.x += m.vx + Math.sin(t * 0.6 + m.phase) * 0.00009;
+            m.y += m.vy;
+            if (m.y < -0.05) {
+              m.y = 1.05;
+              m.x = Math.random();
+            }
+            if (m.x < -0.05) m.x = 1.05;
+            if (m.x > 1.05) m.x = -0.05;
+
+            const px = m.x * width + pointerX * (m.r * 5);
+            const py = ((m.y * height - scrollOffset * 0.12) % height + height) % height + pointerY * (m.r * 5);
+            const pulse = 0.65 + 0.35 * Math.sin(t * 1.4 + m.phase);
+            const alpha = m.alpha * pulse * (isDark ? 1 : 0.78);
+
+            const rgb = m.warmth === 'terracotta'
+              ? (isDark ? '224, 122, 82' : '196, 98, 63')
+              : (isDark ? '232, 184, 90' : '217, 164, 65');
+
+            ctx.beginPath();
+            ctx.arc(px, py, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // 3. Subtle tactile parallax on Home border-sneaking dishes
+          if (heroWrapEl && peekEls.length > 0 && !document.getElementById('page-home')?.hidden) {
+            peekEls.forEach((el, idx) => {
+              const depth = idx % 2 === 0 ? 11 : -9;
+              const ox = (pointerX * depth).toFixed(2);
+              const oy = el.classList.contains('hero-peek-ml')
+                ? `calc(-50% + ${(pointerY * depth).toFixed(2)}px)`
+                : `${(pointerY * depth).toFixed(2)}px`;
+              el.style.setProperty('--peek-x', `${ox}px`);
+              el.style.setProperty('--peek-y', oy);
+            });
+          }
+
+          rafId = requestAnimationFrame(tickAtmosphere);
+        }
+
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        window.addEventListener('scroll', () => {
+          scrollOffset = window.scrollY || 0;
+        }, { passive: true });
+        window.addEventListener('pointermove', (event) => {
+          if (!width || !height) return;
+          targetPointerX = (event.clientX / width - 0.5) * 2;
+          targetPointerY = (event.clientY / height - 0.5) * 2;
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          } else if (rafId === null) {
+            rafId = requestAnimationFrame(tickAtmosphere);
+          }
+        });
+
+        resizeCanvas();
+        rafId = requestAnimationFrame(tickAtmosphere);
       }
     })();
   </script>
