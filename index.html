@@ -18,6 +18,11 @@
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
+        var savedMotion = localStorage.getItem('chalte_motion');
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (savedMotion === 'off' || (!savedMotion && prefersReduced)) {
+          document.documentElement.setAttribute('data-motion', 'off');
+        }
       } catch (e) {}
     })();
   </script>
@@ -346,6 +351,69 @@
       font-weight: 600;
     }
 
+    .header-controls {
+      display: contents;
+    }
+
+    .motion-toggle {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .motion-toggle:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--terracotta);
+    }
+
+    .motion-switch-track {
+      position: relative;
+      display: inline-block;
+      width: 26px;
+      height: 15px;
+      border-radius: 999px;
+      background-color: var(--terracotta);
+      transition: background-color 180ms var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .motion-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--on-primary);
+      transform: translateX(11px);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .motion-toggle[aria-checked="false"] .motion-switch-track {
+      background-color: var(--border-hairline);
+    }
+
+    .motion-toggle[aria-checked="false"] .motion-switch-thumb {
+      background-color: var(--ink-muted);
+      transform: translateX(0);
+    }
+
     .theme-toggle {
       grid-column: 3;
       grid-row: 1;
@@ -371,6 +439,19 @@
     .theme-toggle:hover {
       background-color: var(--bg-elevated);
       border-color: var(--terracotta);
+    }
+
+    [data-motion="off"] .ambient-orb,
+    [data-motion="off"] .hero-peek {
+      animation: none !important;
+    }
+
+    [data-motion="off"] .ambient-orb {
+      opacity: 0.45;
+    }
+
+    [data-motion="off"] .ambient-canvas {
+      display: none;
     }
 
     /* Section Spacing */
@@ -1745,10 +1826,20 @@
         font-size: 1.25rem;
       }
 
-      .theme-toggle {
+      .header-controls {
         grid-column: 3;
         grid-row: 1;
         justify-self: end;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .motion-toggle,
+      .theme-toggle {
+        grid-column: auto;
+        grid-row: auto;
+        justify-self: auto;
       }
     }
 
@@ -1838,23 +1929,39 @@
         <a href="#find-us" data-page-link="find-us">Find Us</a>
       </nav>
       <a class="brand-mark" href="#home" data-page-link="home">Chalte Chalte</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
-        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-        <span id="theme-toggle-label">Dark</span>
-      </button>
+      <div class="header-controls">
+        <button
+          type="button"
+          class="motion-toggle"
+          id="motion-toggle"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle background motion"
+          title="Turn off background movement"
+        >
+          <span class="motion-switch-track" aria-hidden="true">
+            <span class="motion-switch-thumb"></span>
+          </span>
+          <span id="motion-toggle-label">Motion</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -3640,6 +3747,8 @@
       const highlightSlides = document.querySelectorAll('.highlight-slide');
       const orderSectionEl = document.getElementById('page-order');
 
+      let syncCarouselMotion = () => {};
+
       if (highlightShowcaseEl && highlightTrackEl && highlightSlides.length > 0) {
         let activeSlide = 0;
         let slideTimer = null;
@@ -3667,13 +3776,21 @@
 
         function startAutoSlide() {
           stopAutoSlide();
-          if (prefersReducedMotion) return;
+          if (document.documentElement.getAttribute('data-motion') === 'off') return;
           slideTimer = setInterval(() => {
             if (orderSectionEl && !orderSectionEl.hidden) {
               goToSlide(activeSlide + 1);
             }
           }, 4000);
         }
+
+        syncCarouselMotion = () => {
+          if (document.documentElement.getAttribute('data-motion') === 'off') {
+            stopAutoSlide();
+          } else {
+            startAutoSlide();
+          }
+        };
 
         if (highlightPrevBtn) {
           highlightPrevBtn.addEventListener('click', () => {
@@ -3725,12 +3842,40 @@
         startAutoSlide();
       }
 
-      // Ambient Background Motion (Chai Steam Wisps, Sunlit Motes & Hero Dish Parallax)
+      // Ambient Background Motion + Motion Switch for Slower Devices
       const ambientCanvas = document.getElementById('ambient-canvas');
       const heroWrapEl = document.querySelector('.hero-stage-wrap');
       const peekEls = document.querySelectorAll('.hero-peek');
+      const motionToggleBtn = document.getElementById('motion-toggle');
+      const motionToggleLabel = document.getElementById('motion-toggle-label');
 
-      if (!prefersReducedMotion && ambientCanvas && ambientCanvas.getContext) {
+      let stopAtmosphere = () => {};
+      let startAtmosphere = () => {};
+
+      function isMotionOff() {
+        return document.documentElement.getAttribute('data-motion') === 'off';
+      }
+
+      function resetPeekOffsets() {
+        peekEls.forEach((el) => {
+          el.style.setProperty('--peek-x', '0px');
+          el.style.setProperty('--peek-y', el.classList.contains('hero-peek-ml') ? '-50%' : '0px');
+        });
+      }
+
+      function syncMotionUI() {
+        const off = isMotionOff();
+        if (motionToggleBtn) {
+          motionToggleBtn.setAttribute('aria-checked', String(!off));
+          motionToggleBtn.setAttribute('aria-label', off ? 'Turn on background motion' : 'Turn off background motion');
+          motionToggleBtn.setAttribute('title', off ? 'Turn on background movement' : 'Turn off background movement');
+        }
+        if (motionToggleLabel) {
+          motionToggleLabel.textContent = off ? 'Motion Off' : 'Motion';
+        }
+      }
+
+      if (ambientCanvas && ambientCanvas.getContext) {
         const ctx = ambientCanvas.getContext('2d');
         let width = 0;
         let height = 0;
@@ -3774,6 +3919,11 @@
         }
 
         function tickAtmosphere(timeMs) {
+          if (isMotionOff() || document.hidden) {
+            rafId = null;
+            return;
+          }
+
           const t = timeMs * 0.001;
           const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
@@ -3858,30 +4008,66 @@
           rafId = requestAnimationFrame(tickAtmosphere);
         }
 
-        window.addEventListener('resize', resizeCanvas, { passive: true });
+        stopAtmosphere = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          ctx.clearRect(0, 0, width, height);
+          resetPeekOffsets();
+        };
+
+        startAtmosphere = () => {
+          if (isMotionOff() || document.hidden || rafId !== null) return;
+          resizeCanvas();
+          rafId = requestAnimationFrame(tickAtmosphere);
+        };
+
+        window.addEventListener('resize', () => {
+          if (!isMotionOff()) resizeCanvas();
+        }, { passive: true });
         window.addEventListener('scroll', () => {
-          scrollOffset = window.scrollY || 0;
+          if (!isMotionOff()) scrollOffset = window.scrollY || 0;
         }, { passive: true });
         window.addEventListener('pointermove', (event) => {
-          if (!width || !height) return;
+          if (isMotionOff() || !width || !height) return;
           targetPointerX = (event.clientX / width - 0.5) * 2;
           targetPointerY = (event.clientY / height - 0.5) * 2;
         }, { passive: true });
 
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) {
-            if (rafId !== null) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-          } else if (rafId === null) {
-            rafId = requestAnimationFrame(tickAtmosphere);
+            stopAtmosphere();
+          } else {
+            startAtmosphere();
           }
         });
 
         resizeCanvas();
-        rafId = requestAnimationFrame(tickAtmosphere);
+        if (!isMotionOff()) {
+          rafId = requestAnimationFrame(tickAtmosphere);
+        }
       }
+
+      if (motionToggleBtn) {
+        motionToggleBtn.addEventListener('click', () => {
+          const nextOff = !isMotionOff();
+          if (nextOff) {
+            document.documentElement.setAttribute('data-motion', 'off');
+            stopAtmosphere();
+          } else {
+            document.documentElement.removeAttribute('data-motion');
+            startAtmosphere();
+          }
+          try {
+            localStorage.setItem('chalte_motion', nextOff ? 'off' : 'on');
+          } catch (e) {}
+          syncCarouselMotion();
+          syncMotionUI();
+        });
+      }
+
+      syncMotionUI();
     })();
   </script>
 </body>
