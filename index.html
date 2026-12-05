@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Chalte Chalte Cafe — Your Chai-Stop on the Way</title>
-  <meta name="description" content="Chalte Chalte Cafe is a warm neighborhood chai-stop for fresh cutting chai, filter coffee, bun maska, and unhurried corners along your route." />
-  <meta property="og:title" content="Chalte Chalte Cafe — Your Chai-Stop on the Way" />
+  <title>Chalte Chalte — Your Chai-Stop on the Way</title>
+  <meta name="description" content="Chalte Chalte is a warm neighborhood chai-stop for fresh cutting chai, filter coffee, bun maska, and unhurried corners along your route." />
+  <meta property="og:title" content="Chalte Chalte — Your Chai-Stop on the Way" />
   <meta property="og:description" content="A warm, unpretentious neighborhood chai-stop for fresh brews, warm toasties, free Wi-Fi, and easy conversations." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -32,7 +32,7 @@
   {
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
-    "name": "Chalte Chalte Cafe",
+    "name": "Chalte Chalte",
     "description": "A warm, casual neighborhood chai-stop serving fresh cutting chai, filter coffee, bun maska, and quick snacks.",
     "url": "https://example.com",
     "telephone": "+91-XXXXXXXXXX",
@@ -338,7 +338,18 @@
       padding-block: 0;
     }
 
+    .hero-stage-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100dvh - 82px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .hero-stage {
+      position: relative;
+      z-index: 2;
       min-height: calc(100dvh - 82px);
       display: flex;
       flex-direction: column;
@@ -346,6 +357,112 @@
       justify-content: center;
       text-align: center;
       padding-block: 48px 40px;
+    }
+
+    .hero-peek {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      width: clamp(136px, 36vw, 180px);
+      height: auto;
+      filter: drop-shadow(0 16px 28px var(--paper-shadow));
+      transition: transform 750ms var(--ease-out), opacity 600ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .hero-peek-tl {
+      top: -34px;
+      left: -46px;
+      width: clamp(128px, 34vw, 170px);
+      transform: rotate(14deg);
+    }
+
+    .hero-peek-tr {
+      top: -40px;
+      right: -48px;
+      transform: rotate(-12deg);
+    }
+
+    .hero-peek-bl {
+      bottom: -44px;
+      left: -50px;
+      transform: rotate(16deg);
+    }
+
+    .hero-peek-br {
+      bottom: -42px;
+      right: -44px;
+      transform: rotate(-11deg);
+    }
+
+    .hero-peek-ml {
+      display: none;
+      top: 44%;
+      left: -96px;
+      transform: translateY(-50%) rotate(18deg);
+    }
+
+    @media (min-width: 640px) {
+      .hero-peek {
+        width: clamp(175px, 24vw, 245px);
+      }
+
+      .hero-peek-tl {
+        top: -42px;
+        left: -56px;
+        width: clamp(160px, 21vw, 225px);
+      }
+
+      .hero-peek-tr {
+        top: -54px;
+        right: -60px;
+      }
+
+      .hero-peek-bl {
+        bottom: -58px;
+        left: -62px;
+      }
+
+      .hero-peek-br {
+        bottom: -54px;
+        right: -54px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-peek {
+        width: clamp(220px, 19vw, 295px);
+      }
+
+      .hero-peek-tl {
+        top: -48px;
+        left: -62px;
+        width: clamp(195px, 16.5vw, 255px);
+      }
+
+      .hero-peek-tr {
+        top: -64px;
+        right: -68px;
+      }
+
+      .hero-peek-bl {
+        bottom: -66px;
+        left: -68px;
+      }
+
+      .hero-peek-br {
+        bottom: -62px;
+        right: -60px;
+      }
+
+      .hero-peek-ml {
+        display: block;
+        width: clamp(190px, 15.5vw, 245px);
+        left: -98px;
+        top: 48%;
+      }
     }
 
     .hero-title {
@@ -486,10 +603,168 @@
     }
 
     /* 2. Menu & Order (Card Grid + Bottom Pull-Up Cart Bar) */
+    .order-hero-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: end;
+    }
+
+    .order-hero-row .section-header {
+      margin-bottom: 0;
+    }
+
     .ai-photo-notice {
       margin: 10px 0 0;
       font-size: 0.84375rem;
       color: var(--ink-muted);
+    }
+
+    .highlight-showcase {
+      width: 100%;
+      min-width: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 8px 20px var(--paper-shadow);
+    }
+
+    .highlight-viewport {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-track {
+      display: flex;
+      transition: transform 520ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .highlight-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-slide img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .highlight-caption {
+      padding: 12px 16px 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    .highlight-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .highlight-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .highlight-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .highlight-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .highlight-nav {
+      position: absolute;
+      top: 96px;
+      transform: translateY(-50%);
+      z-index: 3;
+      appearance: none;
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 239, 0.28);
+      background-color: rgba(24, 18, 15, 0.56);
+      color: #FAF6EF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .highlight-nav:hover {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .highlight-prev {
+      left: 10px;
+    }
+
+    .highlight-next {
+      right: 10px;
+    }
+
+    .highlight-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 16px 12px;
+      background-color: var(--bg-surface);
+    }
+
+    .highlight-dot {
+      appearance: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 6px 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .highlight-dot::after {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: var(--border-hairline);
+      transition: width 220ms var(--ease-out), background-color 220ms var(--ease-out);
+    }
+
+    .highlight-dot[aria-selected="true"]::after {
+      width: 30px;
+      background-color: var(--terracotta);
     }
 
     .menu-columns {
@@ -1394,6 +1669,21 @@
         padding-block: 80px 104px;
       }
 
+      .order-hero-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        margin-bottom: 36px;
+      }
+
+      .highlight-slide img {
+        height: 205px;
+        max-height: 205px;
+      }
+
+      .highlight-nav {
+        top: 102px;
+      }
+
       .menu-columns {
         grid-template-columns: repeat(2, 1fr);
         gap: 32px;
@@ -1436,7 +1726,7 @@
         <a href="#order" data-page-link="order">Order</a>
         <a href="#find-us" data-page-link="find-us">Find Us</a>
       </nav>
-      <a class="brand-mark" href="#home" data-page-link="home">Chalte Chalte Cafe</a>
+      <a class="brand-mark" href="#home" data-page-link="home">Chalte Chalte</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
         <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -1460,23 +1750,66 @@
   <main id="main-content">
     <!-- PAGE 1: HOME -->
     <section class="hero page-view" id="page-home" data-page="home" aria-labelledby="hero-heading">
-      <div class="container hero-stage">
-        <h1 class="hero-title" id="hero-heading">Chalte Chalte Cafe</h1>
+      <div class="hero-stage-wrap">
+        <img
+          class="hero-peek hero-peek-tl"
+          src="/src/assets/images/peek_chai_cup_nobg.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="hero-peek hero-peek-tr"
+          src="/src/assets/images/peek_vada_plate_nobg.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="hero-peek hero-peek-ml"
+          src="/src/assets/images/peek_masala_dosa_nobg.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="hero-peek hero-peek-bl"
+          src="/src/assets/images/peek_noodles_bowl_nobg.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="hero-peek hero-peek-br"
+          src="/src/assets/images/peek_biryani_handi_nobg.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
 
-        <!--
-          TAGLINE OPTIONS (pick one, or write your own):
-          Active: "Your chai-stop on the way."
-          Alternate 1: "Pause for a cup, carry the warmth."
-          Alternate 2: "Good chai, warm toast, zero rush."
-        -->
-        <p class="hero-tagline">Your chai-stop on the way.</p>
+        <div class="container hero-stage">
+          <h1 class="hero-title" id="hero-heading">Chalte Chalte</h1>
 
-        <a class="hero-scroll-cue" href="#home-story" id="hero-scroll-cue" aria-label="Scroll down to read about Chalte Chalte Cafe">
-          <span>Scroll</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </a>
+          <!--
+            TAGLINE OPTIONS (pick one, or write your own):
+            Active: "Your chai-stop on the way."
+            Alternate 1: "Pause for a cup, carry the warmth."
+            Alternate 2: "Good chai, warm toast, zero rush."
+          -->
+          <p class="hero-tagline">Your chai-stop on the way.</p>
+
+          <a class="hero-scroll-cue" href="#home-story" id="hero-scroll-cue" aria-label="Scroll down to read about Chalte Chalte">
+            <span>Scroll</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       <div class="hero-story" id="home-story">
@@ -1501,7 +1834,7 @@
               <a
                 class="btn btn-secondary"
                 href="https://wa.me/91XXXXXXXXXX"
-                aria-label="Message Chalte Chalte Cafe on WhatsApp"
+                aria-label="Message Chalte Chalte on WhatsApp"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -1524,15 +1857,101 @@
     <!-- PAGE 2: MENU & ORDER -->
     <section class="page-view" id="page-order" data-page="order" aria-labelledby="order-heading" hidden>
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow">Menu &amp; Order</p>
-          <h2 class="section-title" id="order-heading">Daily Menu</h2>
-          <p class="section-subtitle">
-            Browse Breakfast and Lunch/Dinner selections.
-          </p>
-          <p class="ai-photo-notice">
-            Note: Product photos shown here are temporary AI-generated images until real café photos are added.
-          </p>
+        <div class="order-hero-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Menu &amp; Order</p>
+            <h2 class="section-title" id="order-heading">Daily Menu</h2>
+            <p class="section-subtitle">
+              Browse Breakfast and Lunch/Dinner selections.
+            </p>
+            <p class="ai-photo-notice">
+              Note: Product photos shown here are temporary AI-generated images until real café photos are added.
+            </p>
+          </div>
+
+          <div class="highlight-showcase" id="highlight-showcase" role="region" aria-roledescription="carousel" aria-label="Menu highlights">
+            <div class="highlight-viewport">
+              <div class="highlight-track" id="highlight-track">
+                <figure class="highlight-slide" aria-hidden="false">
+                  <img
+                    src="/src/assets/images/zafrani_chai_cup_1796314222262.jpg"
+                    alt="Irani Chai served hot in a ceramic cup and saucer"
+                    referrerPolicy="no-referrer"
+                  />
+                  <figcaption class="highlight-caption">
+                    <div class="highlight-meta">
+                      <span class="highlight-kicker">House Highlight</span>
+                      <span class="highlight-name">Irani Chai</span>
+                    </div>
+                    <span class="highlight-price">₹30</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="highlight-slide" aria-hidden="true">
+                  <img
+                    src="/src/assets/images/hyderabadi_chicken_biryani_1796314222970.jpg"
+                    alt="Hyderabadi Chicken Biryani in a copper handi with raita"
+                    referrerPolicy="no-referrer"
+                  />
+                  <figcaption class="highlight-caption">
+                    <div class="highlight-meta">
+                      <span class="highlight-kicker">Chef's Highlight</span>
+                      <span class="highlight-name">Biryani (Chicken)</span>
+                    </div>
+                    <span class="highlight-price">₹160</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="highlight-slide" aria-hidden="true">
+                  <img
+                    src="/src/assets/images/schezwan_noodles_bowl_1796392354527.jpg"
+                    alt="Spicy Schezwan Noodles garnished with spring onions"
+                    referrerPolicy="no-referrer"
+                  />
+                  <figcaption class="highlight-caption">
+                    <div class="highlight-meta">
+                      <span class="highlight-kicker">Wok Highlight · Veg / Egg / Chicken</span>
+                      <span class="highlight-name">Schezwan Noodles</span>
+                    </div>
+                    <span class="highlight-price">₹120 / ₹130 / ₹140</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="highlight-slide" aria-hidden="true">
+                  <img
+                    src="/src/assets/images/chicken_sandwich_grilled_1796393397438.jpg"
+                    alt="Grilled Chicken Sandwich served on a ceramic plate"
+                    referrerPolicy="no-referrer"
+                  />
+                  <figcaption class="highlight-caption">
+                    <div class="highlight-meta">
+                      <span class="highlight-kicker">Café Highlight</span>
+                      <span class="highlight-name">Chicken Sandwich</span>
+                    </div>
+                    <span class="highlight-price">₹160</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <button type="button" class="highlight-nav highlight-prev" id="highlight-prev" aria-label="Previous highlight">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button type="button" class="highlight-nav highlight-next" id="highlight-next" aria-label="Next highlight">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="highlight-dots" role="tablist" aria-label="Select highlight dish">
+              <button type="button" class="highlight-dot" data-slide-index="0" aria-label="Show Irani Chai" aria-selected="true"></button>
+              <button type="button" class="highlight-dot" data-slide-index="1" aria-label="Show Biryani" aria-selected="false"></button>
+              <button type="button" class="highlight-dot" data-slide-index="2" aria-label="Show Schezwan Noodles" aria-selected="false"></button>
+              <button type="button" class="highlight-dot" data-slide-index="3" aria-label="Show Chicken Sandwich" aria-selected="false"></button>
+            </div>
+          </div>
         </div>
 
         <div class="menu-columns">
@@ -2544,22 +2963,22 @@
               <p class="find-block-label">Talk to Us</p>
               <div class="contact-links">
                 <!-- REPLACE PLACEHOLDER: Swap href="#" with your Google Maps share URL -->
-                <a class="btn btn-primary" href="#" aria-label="Get directions to Chalte Chalte Cafe on Google Maps">
+                <a class="btn btn-primary" href="#" aria-label="Get directions to Chalte Chalte on Google Maps">
                   Get Directions
                 </a>
                 <!-- REPLACE PLACEHOLDER: Replace +91XXXXXXXXXX with your phone number -->
-                <a class="btn btn-secondary" href="tel:+91XXXXXXXXXX" aria-label="Call Chalte Chalte Cafe">
+                <a class="btn btn-secondary" href="tel:+91XXXXXXXXXX" aria-label="Call Chalte Chalte">
                   Call +91 XXXXX XXXXX
                 </a>
                 <!-- REPLACE PLACEHOLDER: Replace 91XXXXXXXXXX with your WhatsApp number -->
-                <a class="btn btn-secondary" href="https://wa.me/91XXXXXXXXXX" aria-label="Chat with Chalte Chalte Cafe on WhatsApp">
+                <a class="btn btn-secondary" href="https://wa.me/91XXXXXXXXXX" aria-label="Chat with Chalte Chalte on WhatsApp">
                   WhatsApp Us
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="map-embed" role="region" aria-label="Chalte Chalte Cafe location map">
+          <div class="map-embed" role="region" aria-label="Chalte Chalte location map">
             <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d237.9493953762341!2d78.40550355435674!3d17.402651509746036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1796316135709!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
@@ -2570,7 +2989,7 @@
   <!-- 4. FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">Chalte Chalte Cafe</p>
+      <p class="footer-brand">Chalte Chalte</p>
       <!-- REPLACE PLACEHOLDER: Update phone and WhatsApp -->
       <p class="footer-contact">
         Opposite to Moon Medical, Aziz Bagh, Toli Chowki, Shaikpet, Hyderabad<br />
@@ -2689,7 +3108,7 @@
 
       function buildOrderText() {
         const modeLabel = fulfillmentMode === 'delivery' ? 'Local Delivery' : 'Counter Pickup';
-        const lines = [`Hello Chalte Chalte Cafe, I would like to place a ${modeLabel} order:`];
+        const lines = [`Hello Chalte Chalte, I would like to place a ${modeLabel} order:`];
         let total = 0;
         orderMap.forEach((item) => {
           const subtotal = item.price * item.qty;
@@ -3013,9 +3432,9 @@
       const pages = document.querySelectorAll('.page-view');
       const navLinks = document.querySelectorAll('.header-nav a[data-page-link]');
       const pageTitles = {
-        home: 'Chalte Chalte Cafe — Your Chai-Stop on the Way',
-        order: 'Order — Chalte Chalte Cafe',
-        'find-us': 'Find Us — Chalte Chalte Cafe'
+        home: 'Chalte Chalte — Your Chai-Stop on the Way',
+        order: 'Order — Chalte Chalte',
+        'find-us': 'Find Us — Chalte Chalte'
       };
 
       function getPageFromHash() {
@@ -3100,6 +3519,100 @@
       });
 
       syncThemeUI();
+
+      // Menu Highlight Sliding Showcase
+      const highlightShowcaseEl = document.getElementById('highlight-showcase');
+      const highlightTrackEl = document.getElementById('highlight-track');
+      const highlightPrevBtn = document.getElementById('highlight-prev');
+      const highlightNextBtn = document.getElementById('highlight-next');
+      const highlightDots = document.querySelectorAll('.highlight-dot');
+      const highlightSlides = document.querySelectorAll('.highlight-slide');
+      const orderSectionEl = document.getElementById('page-order');
+
+      if (highlightShowcaseEl && highlightTrackEl && highlightSlides.length > 0) {
+        let activeSlide = 0;
+        let slideTimer = null;
+        let touchStartX = 0;
+
+        function goToSlide(nextIndex) {
+          const total = highlightSlides.length;
+          activeSlide = ((nextIndex % total) + total) % total;
+          highlightTrackEl.style.transform = `translate3d(-${activeSlide * 100}%, 0, 0)`;
+
+          highlightSlides.forEach((slide, idx) => {
+            slide.setAttribute('aria-hidden', idx === activeSlide ? 'false' : 'true');
+          });
+          highlightDots.forEach((dot, idx) => {
+            dot.setAttribute('aria-selected', idx === activeSlide ? 'true' : 'false');
+          });
+        }
+
+        function stopAutoSlide() {
+          if (slideTimer !== null) {
+            clearInterval(slideTimer);
+            slideTimer = null;
+          }
+        }
+
+        function startAutoSlide() {
+          stopAutoSlide();
+          if (prefersReducedMotion) return;
+          slideTimer = setInterval(() => {
+            if (orderSectionEl && !orderSectionEl.hidden) {
+              goToSlide(activeSlide + 1);
+            }
+          }, 4000);
+        }
+
+        if (highlightPrevBtn) {
+          highlightPrevBtn.addEventListener('click', () => {
+            goToSlide(activeSlide - 1);
+            startAutoSlide();
+          });
+        }
+
+        if (highlightNextBtn) {
+          highlightNextBtn.addEventListener('click', () => {
+            goToSlide(activeSlide + 1);
+            startAutoSlide();
+          });
+        }
+
+        highlightDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.slideIndex);
+            if (!Number.isNaN(idx)) {
+              goToSlide(idx);
+              startAutoSlide();
+            }
+          });
+        });
+
+        highlightShowcaseEl.addEventListener('mouseenter', stopAutoSlide);
+        highlightShowcaseEl.addEventListener('mouseleave', startAutoSlide);
+        highlightShowcaseEl.addEventListener('focusin', stopAutoSlide);
+        highlightShowcaseEl.addEventListener('focusout', startAutoSlide);
+
+        highlightShowcaseEl.addEventListener('touchstart', (event) => {
+          if (event.touches && event.touches.length === 1) {
+            touchStartX = event.touches[0].clientX;
+            stopAutoSlide();
+          }
+        }, { passive: true });
+
+        highlightShowcaseEl.addEventListener('touchend', (event) => {
+          if (event.changedTouches && event.changedTouches.length === 1) {
+            const deltaX = event.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(deltaX) > 36) {
+              goToSlide(deltaX < 0 ? activeSlide + 1 : activeSlide - 1);
+            }
+            startAutoSlide();
+          }
+        }, { passive: true });
+
+        goToSlide(0);
+        startAutoSlide();
+      }
     })();
   </script>
 </body>
