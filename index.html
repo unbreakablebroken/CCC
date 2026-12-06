@@ -80,6 +80,7 @@
       --ink-muted: #7A6A5F;
       --border-hairline: #E5D9C5;
       --success: #6B8E4E;
+      --danger: #B34032;
       --dark-accent: #2E241F;
       --on-primary: #FAF6EF;
       --on-secondary: #2E241F;
@@ -114,6 +115,7 @@
       --ink-muted: #A8988C;
       --border-hairline: #3D322B;
       --success: #8FB56B;
+      --danger: #F07F6F;
       --dark-accent: #120D0B;
       --on-primary: #120D0B;
       --on-secondary: #120D0B;
@@ -326,7 +328,7 @@
       justify-self: center;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: nowrap;
     }
 
@@ -662,6 +664,15 @@
       text-align: center;
     }
 
+    .hero-schedule-note {
+      margin: 16px auto 0;
+      max-width: 54ch;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
     .hero-scroll-cue {
       margin-top: 44px;
       display: inline-flex;
@@ -777,6 +788,74 @@
       justify-content: center;
     }
 
+    .home-disclaimer {
+      max-width: 780px;
+      margin: 44px auto 0;
+      padding: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-align: left;
+    }
+
+    .home-disclaimer-eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .home-disclaimer-title {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .home-disclaimer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .home-disclaimer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    .home-disclaimer-col h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .home-disclaimer-col p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .home-disclaimer-soon {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
     /* 2. Menu & Order (Card Grid + Bottom Pull-Up Cart Bar) */
     .order-hero-row {
       display: grid;
@@ -794,6 +873,27 @@
       margin: 10px 0 0;
       font-size: 0.84375rem;
       color: var(--ink-muted);
+    }
+
+    .order-page-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .imported-hero-row {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .imported-hero-row .section-header {
+      margin-bottom: 0;
     }
 
     .highlight-showcase {
@@ -1396,70 +1496,138 @@
       cursor: pointer;
     }
 
-    /* Checkout & Delivery Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: rgba(18, 13, 11, 0.62);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
+    /* 3. Dedicated Checkout & UPI Payment Page */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    .modal-dialog {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90dvh;
-      overflow-y: auto;
+    .checkout-card,
+    .upi-card {
       background-color: var(--bg-surface);
       color: var(--ink);
       border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
     }
 
-    .modal-head {
+    .checkout-empty {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-hairline);
+      background-color: var(--bg-elevated);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .modal-title {
+    .checkout-empty p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .checkout-summary-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .upi-card {
+      align-items: center;
+      text-align: center;
+    }
+
+    .upi-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .upi-card-eyebrow {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .upi-card-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--ink);
     }
 
-    .modal-close {
-      appearance: none;
-      cursor: pointer;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-elevated);
-      color: var(--ink);
-      font-size: 1.25rem;
-      line-height: 1;
+    .upi-amount-note {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .upi-qr-frame {
+      background-color: #FFFFFF;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid #E5D9C5;
+      box-shadow: 0 8px 20px var(--paper-shadow);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .modal-close:hover {
-      border-color: var(--terracotta);
-      color: var(--terracotta);
+    .upi-qr-frame img {
+      width: 232px;
+      height: 232px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .upi-vpa {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-all;
+      max-width: 100%;
+    }
+
+    .upi-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upi-actions .btn {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .upi-actions .btn-secondary {
+      background-color: var(--bg-elevated);
+    }
+
+    .upi-copy-status {
+      margin: 0;
+      min-height: 1.25em;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--success);
     }
 
     .fulfillment-switch {
@@ -1490,6 +1658,102 @@
     .fulfillment-btn[aria-pressed="true"] {
       background-color: var(--terracotta);
       color: var(--on-primary);
+    }
+
+    .schedule-panel {
+      padding-block: 14px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-panel[hidden] {
+      display: none;
+    }
+
+    .schedule-head {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .schedule-desc {
+      margin: 0;
+      font-size: 0.84375rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .schedule-earliest {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-slot-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .schedule-slot-btn {
+      appearance: none;
+      cursor: pointer;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .schedule-slot-btn:hover {
+      border-color: var(--terracotta);
+    }
+
+    .schedule-slot-btn[aria-pressed="true"] {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--on-primary);
+    }
+
+    .schedule-feedback {
+      margin: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.84375rem;
+      font-weight: 600;
+      line-height: 1.45;
+      min-height: 1.25em;
+    }
+
+    .schedule-feedback[hidden] {
+      display: none;
+    }
+
+    .schedule-feedback.is-valid {
+      color: var(--success);
+    }
+
+    .schedule-feedback.is-error {
+      color: var(--danger);
+    }
+
+    .schedule-feedback svg {
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .order-lines {
@@ -1773,6 +2037,28 @@
       color: var(--mustard);
     }
 
+    .footer-links {
+      margin: 10px 0 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: var(--footer-text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--mustard);
+    }
+
     .footer-note {
       margin: 8px 0 0;
       font-size: 0.8125rem;
@@ -1816,7 +2102,11 @@
         grid-column: 1;
         grid-row: 1;
         justify-self: start;
-        gap: 24px;
+        gap: 14px;
+      }
+
+      .header-nav a {
+        font-size: 0.875rem;
       }
 
       .brand-mark {
@@ -1862,6 +2152,12 @@
         margin-bottom: 36px;
       }
 
+      .imported-hero-row {
+        flex-direction: row;
+        align-items: flex-end;
+        margin-bottom: 36px;
+      }
+
       .highlight-slide img {
         height: 205px;
         max-height: 205px;
@@ -1879,6 +2175,19 @@
       .menu-cards-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
+      }
+
+      .header-nav {
+        gap: 22px;
+      }
+
+      .header-nav a {
+        font-size: 0.9375rem;
+      }
+
+      .checkout-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
       }
 
       .find-grid {
@@ -1926,6 +2235,7 @@
       <nav class="header-nav" aria-label="Primary">
         <a href="#home" data-page-link="home" aria-current="page">Home</a>
         <a href="#order" data-page-link="order">Order</a>
+        <a href="#checkout" data-page-link="checkout">Checkout</a>
         <a href="#find-us" data-page-link="find-us">Find Us</a>
       </nav>
       <a class="brand-mark" href="#home" data-page-link="home">Chalte Chalte</a>
@@ -2021,6 +2331,10 @@
           -->
           <p class="hero-tagline">Your chai-stop on the way.</p>
 
+          <p class="hero-schedule-note">
+            Home delivery requires ordering at least 3 hours ahead · Instant delivery coming soon · On-the-spot pickup is prepared fresh while you arrive
+          </p>
+
           <a class="hero-scroll-cue" href="#home-story" id="hero-scroll-cue" aria-label="Scroll down to read about Chalte Chalte">
             <span>Scroll</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2068,6 +2382,30 @@
               <span>Open Daily 7:30 AM – 10:30 PM</span>
             </div>
           </div>
+
+          <aside class="home-disclaimer" aria-labelledby="home-disclaimer-heading">
+            <p class="home-disclaimer-eyebrow">Ordering &amp; Delivery Policy</p>
+            <h2 class="home-disclaimer-title" id="home-disclaimer-heading">
+              Order 3 hours ahead for home delivery, or order on the spot for premise pickup.
+            </h2>
+            <div class="home-disclaimer-grid">
+              <div class="home-disclaimer-col">
+                <h3>Home Delivery (3 Hours in Advance)</h3>
+                <p>
+                  Customers must schedule home delivery orders at least <strong>3 hours before</strong> delivery time so we can prepare and dispatch everything fresh to your home.
+                </p>
+              </div>
+              <div class="home-disclaimer-col">
+                <h3>On-the-Spot Premise Pickup</h3>
+                <p>
+                  Ordering right now? Place your order on the spot and come to our Toli Chowki premise—we will prepare your order right away so it is <strong>ready while you arrive</strong>.
+                </p>
+              </div>
+            </div>
+            <p class="home-disclaimer-soon">
+              Coming soon: We will soon be adding instant home delivery too.
+            </p>
+          </aside>
         </div>
       </div>
     </section>
@@ -2085,6 +2423,15 @@
             <p class="ai-photo-notice">
               Note: Product photos shown here are temporary AI-generated images until real café photos are added.
             </p>
+            <div class="order-page-actions">
+              <a class="btn btn-secondary" href="#imported-items" data-page-link="imported-items">
+                Imported Items
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div class="highlight-showcase" id="highlight-showcase" role="region" aria-roledescription="carousel" aria-label="Menu highlights">
@@ -3122,7 +3469,331 @@
       </div>
     </section>
 
-  <!-- PAGE 3: FIND US -->
+    <!-- PAGE 2B: IMPORTED ITEMS -->
+    <section class="page-view" id="page-imported-items" data-page="imported-items" aria-labelledby="imported-heading" hidden>
+      <div class="container">
+        <div class="imported-hero-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Imported Shelf</p>
+            <h2 class="section-title" id="imported-heading">Imported Items</h2>
+            <p class="section-subtitle">
+              Imported Takis Fuego chips and Korean Buldak ramen flavours stocked at our counter.
+            </p>
+            <p class="ai-photo-notice">
+              Note: Product photos shown here are temporary AI-generated images until real café photos are added.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="#order" data-page-link="order">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            Back to Daily Menu
+          </a>
+        </div>
+
+        <div class="menu-cards-grid">
+          <article class="product-card" data-item-id="takis-fuego" data-item-name="Takis Fuego" data-item-price="190">
+            <div class="product-paper">
+              <div class="product-media">
+                <img
+                  src="./src/assets/images/takis_fuego_chips_1796548863193.jpg"
+                  alt="Temporary AI photo of rolled chili and lime Takis Fuego tortilla chips"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                />
+                <div class="product-media-fallback" aria-hidden="true">
+                  <span>Temporary AI photo</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">
+                  <span class="tag-imported">Imported</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Mexico / USA</span>
+                </p>
+                <h3 class="product-title">Takis Fuego</h3>
+                <p class="product-desc">Intense rolled corn tortilla chips dusted in fiery hot chili pepper and tangy lime seasoning.</p>
+                <div class="product-footer">
+                  <span class="product-price">₹190</span>
+                  <div class="item-action">
+                    <button type="button" class="btn-order" aria-label="Order Takis Fuego">Order</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-item-id="buldak-original" data-item-name="Buldak Original" data-item-price="180">
+            <div class="product-paper">
+              <div class="product-media">
+                <img
+                  src="./src/assets/images/buldak_original_ramen_1796548863405.jpg"
+                  alt="Temporary AI photo of Korean Samyang Buldak Original hot chicken ramen bowl"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                />
+                <div class="product-media-fallback" aria-hidden="true">
+                  <span>Temporary AI photo</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">
+                  <span class="tag-imported">Imported</span>
+                  <span aria-hidden="true">·</span>
+                  <span>South Korea</span>
+                </p>
+                <h3 class="product-title">Buldak Original</h3>
+                <p class="product-desc">Classic Samyang hot chicken stir-fried ramen finished with roasted sesame and nori flakes.</p>
+                <div class="product-footer">
+                  <span class="product-price">₹180</span>
+                  <div class="item-action">
+                    <button type="button" class="btn-order" aria-label="Order Buldak Original">Order</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-item-id="buldak-2x-spicy" data-item-name="Buldak 2x Spicy" data-item-price="190">
+            <div class="product-paper">
+              <div class="product-media">
+                <img
+                  src="./src/assets/images/buldak_twox_spicy_ramen_1796548863328.jpg"
+                  alt="Temporary AI photo of extra-hot Samyang Buldak 2x Spicy Korean ramen"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                />
+                <div class="product-media-fallback" aria-hidden="true">
+                  <span>Temporary AI photo</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">
+                  <span class="tag-imported">Imported</span>
+                  <span aria-hidden="true">·</span>
+                  <span>South Korea</span>
+                </p>
+                <h3 class="product-title">Buldak 2x Spicy</h3>
+                <p class="product-desc">Double-heat Korean hot chicken noodles glazed in Samyang's boldest crimson chili sauce.</p>
+                <div class="product-footer">
+                  <span class="product-price">₹190</span>
+                  <div class="item-action">
+                    <button type="button" class="btn-order" aria-label="Order Buldak 2x Spicy">Order</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-item-id="buldak-carbonara" data-item-name="Buldak Carbonara" data-item-price="200">
+            <div class="product-paper">
+              <div class="product-media">
+                <img
+                  src="./src/assets/images/buldak_carbonara_ramen_1796548864162.jpg"
+                  alt="Temporary AI photo of creamy Samyang Buldak Carbonara pink ramen"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                />
+                <div class="product-media-fallback" aria-hidden="true">
+                  <span>Temporary AI photo</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">
+                  <span class="tag-imported">Imported</span>
+                  <span aria-hidden="true">·</span>
+                  <span>South Korea</span>
+                </p>
+                <h3 class="product-title">Buldak Carbonara</h3>
+                <p class="product-desc">Chewy Korean noodles tossed in Samyang's velvety creamy carbonara and spicy chicken sauce.</p>
+                <div class="product-footer">
+                  <span class="product-price">₹200</span>
+                  <div class="item-action">
+                    <button type="button" class="btn-order" aria-label="Order Buldak Carbonara">Order</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-item-id="buldak-cheese" data-item-name="Buldak Cheese" data-item-price="200">
+            <div class="product-paper">
+              <div class="product-media">
+                <img
+                  src="./src/assets/images/buldak_cheese_ramen_1796548865318.jpg"
+                  alt="Temporary AI photo of Samyang Buldak Cheese Korean ramen bowl"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');"
+                />
+                <div class="product-media-fallback" aria-hidden="true">
+                  <span>Temporary AI photo</span>
+                </div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">
+                  <span class="tag-imported">Imported</span>
+                  <span aria-hidden="true">·</span>
+                  <span>South Korea</span>
+                </p>
+                <h3 class="product-title">Buldak Cheese</h3>
+                <p class="product-desc">Rich cheddar-cheese seasoned Korean spicy ramen balancing creamy warmth and chili kick.</p>
+                <div class="product-footer">
+                  <span class="product-price">₹200</span>
+                  <div class="item-action">
+                    <button type="button" class="btn-order" aria-label="Order Buldak Cheese">Order</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CHECKOUT & UPI PAYMENT -->
+    <section class="page-view" id="page-checkout" data-page="checkout" aria-labelledby="checkout-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Check Out &amp; Pay</p>
+          <h2 class="section-title" id="checkout-heading">Check Out &amp; Delivery</h2>
+          <p class="section-subtitle">
+            Review your items, scan the UPI QR to pay instantly, and confirm your order.
+          </p>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="checkout-card">
+            <div class="fulfillment-switch" role="group" aria-label="Order fulfillment method">
+              <button type="button" class="fulfillment-btn" data-fulfillment="pickup" aria-pressed="true">Premise Pickup</button>
+              <button type="button" class="fulfillment-btn" data-fulfillment="delivery" aria-pressed="false">Home Delivery (3h+)</button>
+            </div>
+
+            <div class="schedule-panel" id="pickup-schedule-panel">
+              <p class="schedule-head">On-the-spot pickup — ready while you come</p>
+              <p class="schedule-desc">
+                Order right now and head to our Toli Chowki premise. We start preparing your order immediately so it is ready when you arrive.
+              </p>
+              <div class="schedule-slot-list" role="group" aria-label="Estimated arrival time">
+                <button type="button" class="schedule-slot-btn pickup-eta-btn" data-eta="On the spot (~15 mins)" aria-pressed="true">On the spot (~15 mins)</button>
+                <button type="button" class="schedule-slot-btn pickup-eta-btn" data-eta="In ~30 mins" aria-pressed="false">In ~30 mins</button>
+                <button type="button" class="schedule-slot-btn pickup-eta-btn" data-eta="In ~45 mins" aria-pressed="false">In ~45 mins</button>
+                <button type="button" class="schedule-slot-btn pickup-eta-btn" data-eta="In ~1 hour" aria-pressed="false">In ~1 hour</button>
+              </div>
+            </div>
+
+            <div class="schedule-panel" id="delivery-schedule-panel" hidden>
+              <p class="schedule-head">Schedule home delivery (3 hours ahead minimum)</p>
+              <p class="schedule-desc">
+                Home deliveries require ordering at least 3 hours before delivery. Instant delivery will be added soon.
+              </p>
+              <p class="schedule-earliest" id="earliest-delivery-note"></p>
+              <div class="schedule-slot-list" id="delivery-quick-slots" role="group" aria-label="Quick 3-hour advance delivery slots"></div>
+              <label class="order-label">
+                Scheduled Delivery Date &amp; Time
+                <input class="order-input" id="order-delivery-datetime" type="datetime-local" />
+              </label>
+              <p class="schedule-feedback" id="delivery-schedule-feedback" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="checkout-empty" id="checkout-empty">
+              <p>Your basket is empty right now. Add chai, dosa, biryani, or snacks from the menu, or pay directly with the UPI QR.</p>
+              <a class="btn btn-primary" href="#order" data-page-link="order">Browse Menu</a>
+            </div>
+
+            <div class="checkout-summary-wrap" id="checkout-summary-wrap" hidden>
+              <ul class="order-lines" id="order-lines"></ul>
+
+              <div class="order-total-row">
+                <span>Total</span>
+                <span id="order-total-amount">₹0</span>
+              </div>
+            </div>
+
+            <div class="order-fields">
+              <label class="order-label">
+                Your Name
+                <input class="order-input" id="order-customer-name" type="text" placeholder="e.g. Kabir" autocomplete="name" />
+              </label>
+              <label class="order-label">
+                Phone Number
+                <input class="order-input" id="order-customer-phone" type="tel" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" />
+              </label>
+              <label class="order-label" id="delivery-address-field" hidden>
+                Delivery Address (around Toli Chowki / Shaikpet)
+                <input class="order-input" id="order-delivery-address" type="text" placeholder="House / Flat no., street, landmark" autocomplete="street-address" />
+              </label>
+              <label class="order-label">
+                Note (optional)
+                <input class="order-input" id="order-note" type="text" placeholder="e.g. Less sugar, extra ginger" />
+              </label>
+            </div>
+
+            <div class="order-actions">
+              <!-- REPLACE PLACEHOLDER: Update 91XXXXXXXXXX in the script below with your WhatsApp number -->
+              <a
+                class="btn btn-primary"
+                id="whatsapp-order-link"
+                href="https://wa.me/91XXXXXXXXXX"
+                aria-disabled="true"
+                aria-label="Send order on WhatsApp"
+              >
+                Order on WhatsApp
+              </a>
+              <button type="button" class="btn btn-secondary" id="copy-order-btn" disabled>
+                Copy Order Text
+              </button>
+            </div>
+
+            <div class="order-secondary-row">
+              <p class="order-status" id="order-status" aria-live="polite"></p>
+              <button type="button" class="order-clear-btn" id="clear-order-btn" hidden>Clear cart</button>
+            </div>
+          </div>
+
+          <aside class="upi-card" aria-labelledby="upi-heading">
+            <div class="upi-card-head">
+              <p class="upi-card-eyebrow">Instant UPI Payment</p>
+              <h3 class="upi-card-title" id="upi-heading">Scan &amp; Pay</h3>
+              <p class="upi-amount-note" id="upi-amount-note">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+            </div>
+
+            <div class="upi-qr-frame">
+              <img
+                src="./src/assets/images/upi_qr_code.png"
+                alt="UPI QR code for paying Chalte Chalte"
+                width="232"
+                height="232"
+              />
+            </div>
+
+            <p class="upi-vpa">SBIBHIM.INSTANT97999928922610141@sbipay</p>
+
+            <div class="upi-actions">
+              <a
+                class="btn btn-primary"
+                href="upi://pay?pa=SBIBHIM.INSTANT97999928922610141@sbipay&tn=StaticQR&mode=01&orgid=180080&purpose=00"
+                aria-label="Pay using a UPI app on this device"
+              >
+                Open UPI App
+              </a>
+              <button type="button" class="btn btn-secondary" id="copy-upi-btn">
+                Copy UPI ID
+              </button>
+            </div>
+
+            <p class="upi-copy-status" id="upi-copy-status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  <!-- PAGE 4: FIND US -->
     <section class="page-view" id="page-find-us" data-page="find-us" aria-labelledby="find-us-heading" hidden>
       <div class="container">
         <div class="section-header">
@@ -3214,6 +3885,12 @@
         <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a> ·
         <a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a>
       </p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#order" data-page-link="order">Daily Menu</a>
+        <a href="#imported-items" data-page-link="imported-items">Imported Items</a>
+        <a href="#checkout" data-page-link="checkout">Checkout</a>
+        <a href="#find-us" data-page-link="find-us">Find Us</a>
+      </nav>
       <p class="footer-note">Made with care</p>
       <p class="footer-credit">Made By Homam Fazal</p>
     </div>
@@ -3233,84 +3910,36 @@
     </div>
   </div>
 
-  <!-- CHECK OUT & DELIVERY MODAL -->
-  <div class="modal-backdrop" id="checkout-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
-      <div class="modal-head">
-        <h3 class="modal-title" id="checkout-modal-title">Check Out &amp; Delivery</h3>
-        <button type="button" class="modal-close" id="close-checkout-btn" aria-label="Close checkout">×</button>
-      </div>
-
-      <div class="fulfillment-switch" role="group" aria-label="Order fulfillment method">
-        <button type="button" class="fulfillment-btn" data-fulfillment="pickup" aria-pressed="true">Counter Pickup</button>
-        <button type="button" class="fulfillment-btn" data-fulfillment="delivery" aria-pressed="false">Local Delivery</button>
-      </div>
-
-      <ul class="order-lines" id="order-lines"></ul>
-
-      <div class="order-total-row">
-        <span>Total</span>
-        <span id="order-total-amount">₹0</span>
-      </div>
-
-      <div class="order-fields">
-        <label class="order-label">
-          Your Name
-          <input class="order-input" id="order-customer-name" type="text" placeholder="e.g. Kabir" autocomplete="name" />
-        </label>
-        <label class="order-label">
-          Phone Number
-          <input class="order-input" id="order-customer-phone" type="tel" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" />
-        </label>
-        <label class="order-label" id="delivery-address-field" hidden>
-          Delivery Address (around Toli Chowki / Shaikpet)
-          <input class="order-input" id="order-delivery-address" type="text" placeholder="House / Flat no., street, landmark" autocomplete="street-address" />
-        </label>
-        <label class="order-label">
-          Note (optional)
-          <input class="order-input" id="order-note" type="text" placeholder="e.g. Less sugar, extra ginger" />
-        </label>
-      </div>
-
-      <div class="order-actions">
-        <!-- REPLACE PLACEHOLDER: Update 91XXXXXXXXXX in the script below with your WhatsApp number -->
-        <a
-          class="btn btn-primary"
-          id="whatsapp-order-link"
-          href="https://wa.me/91XXXXXXXXXX"
-          aria-disabled="true"
-          aria-label="Send order on WhatsApp"
-        >
-          Order on WhatsApp
-        </a>
-        <button type="button" class="btn btn-secondary" id="copy-order-btn" disabled>
-          Copy Order Text
-        </button>
-      </div>
-
-      <div class="order-secondary-row">
-        <p class="order-status" id="order-status" aria-live="polite"></p>
-        <button type="button" class="order-clear-btn" id="clear-order-btn">Clear cart</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       // REPLACE PLACEHOLDER: Set your 10-digit Indian WhatsApp number with 91 prefix (no + or spaces)
       const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+      const UPI_ID = 'SBIBHIM.INSTANT97999928922610141@sbipay';
 
       const orderMap = new Map();
       let fulfillmentMode = 'pickup';
+      let selectedPickupEta = 'On the spot (~15 mins)';
+      let selectedDeliveryIso = '';
+      let isDeliveryScheduleValid = false;
 
       const cards = document.querySelectorAll('.product-card');
       const cartBarEl = document.getElementById('cart-bar');
       const cartBarCountEl = document.getElementById('cart-bar-count');
       const cartBarTotalEl = document.getElementById('cart-bar-total');
       const openCheckoutBtnEl = document.getElementById('open-checkout-btn');
-      const checkoutModalEl = document.getElementById('checkout-modal');
-      const closeCheckoutBtnEl = document.getElementById('close-checkout-btn');
+      const checkoutEmptyEl = document.getElementById('checkout-empty');
+      const checkoutSummaryWrapEl = document.getElementById('checkout-summary-wrap');
+      const upiAmountNoteEl = document.getElementById('upi-amount-note');
+      const copyUpiBtnEl = document.getElementById('copy-upi-btn');
+      const upiCopyStatusEl = document.getElementById('upi-copy-status');
       const fulfillmentBtns = document.querySelectorAll('.fulfillment-btn');
+      const pickupSchedulePanelEl = document.getElementById('pickup-schedule-panel');
+      const deliverySchedulePanelEl = document.getElementById('delivery-schedule-panel');
+      const pickupEtaBtns = document.querySelectorAll('.pickup-eta-btn');
+      const earliestDeliveryNoteEl = document.getElementById('earliest-delivery-note');
+      const deliveryQuickSlotsEl = document.getElementById('delivery-quick-slots');
+      const deliveryDatetimeInputEl = document.getElementById('order-delivery-datetime');
+      const deliveryScheduleFeedbackEl = document.getElementById('delivery-schedule-feedback');
       const deliveryAddressFieldEl = document.getElementById('delivery-address-field');
       const deliveryAddressInputEl = document.getElementById('order-delivery-address');
 
@@ -3324,8 +3953,196 @@
       const noteInputEl = document.getElementById('order-note');
       const statusEl = document.getElementById('order-status');
 
+      const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+
+      function getEarliestDeliveryDate() {
+        const d = new Date(Date.now() + THREE_HOURS_MS);
+        if (d.getSeconds() > 0 || d.getMilliseconds() > 0) {
+          d.setMinutes(d.getMinutes() + 1, 0, 0);
+        } else {
+          d.setSeconds(0, 0);
+        }
+        return d;
+      }
+
+      function toLocalDatetimeValue(date) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function formatScheduleDateTime(date) {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const targetStart = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+        const dayDiff = Math.round((targetStart - todayStart) / 86400000);
+        const timeStr = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        if (dayDiff === 0) return `Today, ${timeStr}`;
+        if (dayDiff === 1) return `Tomorrow, ${timeStr}`;
+        const dateStr = date.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+        return `${dateStr}, ${timeStr}`;
+      }
+
+      function setScheduleFeedback(message, isError) {
+        if (!deliveryScheduleFeedbackEl) return;
+        deliveryScheduleFeedbackEl.innerHTML = '';
+        if (!message) {
+          deliveryScheduleFeedbackEl.hidden = true;
+          deliveryScheduleFeedbackEl.classList.remove('is-error', 'is-valid');
+          return;
+        }
+        deliveryScheduleFeedbackEl.hidden = false;
+        deliveryScheduleFeedbackEl.classList.toggle('is-error', isError);
+        deliveryScheduleFeedbackEl.classList.toggle('is-valid', !isError);
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', '16');
+        svg.setAttribute('height', '16');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+
+        if (isError) {
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', '12');
+          circle.setAttribute('cy', '12');
+          circle.setAttribute('r', '10');
+          const line1 = document.createElementNS(svgNS, 'line');
+          line1.setAttribute('x1', '12');
+          line1.setAttribute('y1', '8');
+          line1.setAttribute('x2', '12');
+          line1.setAttribute('y2', '12');
+          const line2 = document.createElementNS(svgNS, 'line');
+          line2.setAttribute('x1', '12');
+          line2.setAttribute('y1', '16');
+          line2.setAttribute('x2', '12.01');
+          line2.setAttribute('y2', '16');
+          svg.append(circle, line1, line2);
+        } else {
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', 'M20 6 9 17l-5-5');
+          svg.appendChild(path);
+        }
+
+        const span = document.createElement('span');
+        span.textContent = message;
+        deliveryScheduleFeedbackEl.append(svg, span);
+      }
+
+      function validateDeliverySchedule() {
+        const earliest = getEarliestDeliveryDate();
+        if (deliveryDatetimeInputEl) {
+          deliveryDatetimeInputEl.min = toLocalDatetimeValue(earliest);
+        }
+        if (earliestDeliveryNoteEl) {
+          earliestDeliveryNoteEl.textContent = `Earliest delivery slot: ${formatScheduleDateTime(earliest)}`;
+        }
+
+        const rawVal = deliveryDatetimeInputEl ? deliveryDatetimeInputEl.value : '';
+        if (!rawVal) {
+          isDeliveryScheduleValid = false;
+          selectedDeliveryIso = '';
+          setScheduleFeedback(`Select a time at least 3 hours ahead (${formatScheduleDateTime(earliest)} or later).`, true);
+          return false;
+        }
+
+        const chosen = new Date(rawVal);
+        if (Number.isNaN(chosen.getTime())) {
+          isDeliveryScheduleValid = false;
+          selectedDeliveryIso = '';
+          setScheduleFeedback('Please choose a valid delivery date and time.', true);
+          return false;
+        }
+
+        if (chosen.getTime() < Date.now() + THREE_HOURS_MS - 60000) {
+          isDeliveryScheduleValid = false;
+          selectedDeliveryIso = rawVal;
+          setScheduleFeedback(
+            `Home delivery needs 3 hours' notice. Pick ${formatScheduleDateTime(earliest)} or later, or switch to Premise Pickup.`,
+            true
+          );
+          return false;
+        }
+
+        isDeliveryScheduleValid = true;
+        selectedDeliveryIso = rawVal;
+        setScheduleFeedback(`Scheduled for ${formatScheduleDateTime(chosen)}`, false);
+        return true;
+      }
+
+      function syncQuickSlotPressed() {
+        if (!deliveryQuickSlotsEl || !deliveryDatetimeInputEl) return;
+        const current = deliveryDatetimeInputEl.value;
+        deliveryQuickSlotsEl.querySelectorAll('.schedule-slot-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.slotValue === current ? 'true' : 'false');
+        });
+      }
+
+      function renderDeliveryQuickSlots(ensureDefaultSelection) {
+        if (!deliveryQuickSlotsEl) return;
+        const earliest = getEarliestDeliveryDate();
+        const slots = [];
+        const seen = new Set();
+
+        const addSlot = (date, prefix) => {
+          const val = toLocalDatetimeValue(date);
+          if (seen.has(val)) return;
+          seen.add(val);
+          slots.push({ value: val, label: prefix ? `${prefix} (${formatScheduleDateTime(date)})` : formatScheduleDateTime(date) });
+        };
+
+        addSlot(earliest, 'Earliest +3h');
+
+        const nextHalf = new Date(earliest.getTime());
+        const mins = nextHalf.getMinutes();
+        const rem = mins % 30;
+        if (rem !== 0) {
+          nextHalf.setMinutes(mins + (30 - rem), 0, 0);
+        } else {
+          nextHalf.setMinutes(mins + 30, 0, 0);
+        }
+
+        for (let i = 0; i < 6 && slots.length < 4; i++) {
+          const candidate = new Date(nextHalf.getTime() + i * 30 * 60 * 1000);
+          addSlot(candidate, '');
+        }
+
+        deliveryQuickSlotsEl.innerHTML = '';
+        slots.forEach((slot) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'schedule-slot-btn';
+          btn.dataset.slotValue = slot.value;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = slot.label;
+          btn.addEventListener('click', () => {
+            if (deliveryDatetimeInputEl) {
+              deliveryDatetimeInputEl.value = slot.value;
+            }
+            validateDeliverySchedule();
+            syncQuickSlotPressed();
+            syncOrderActionState();
+          });
+          deliveryQuickSlotsEl.appendChild(btn);
+        });
+
+        if (ensureDefaultSelection && deliveryDatetimeInputEl) {
+          const current = deliveryDatetimeInputEl.value ? new Date(deliveryDatetimeInputEl.value) : null;
+          if (!current || Number.isNaN(current.getTime()) || current.getTime() < Date.now() + THREE_HOURS_MS - 60000) {
+            deliveryDatetimeInputEl.value = slots[0].value;
+          }
+        }
+
+        validateDeliverySchedule();
+        syncQuickSlotPressed();
+      }
+
       function buildOrderText() {
-        const modeLabel = fulfillmentMode === 'delivery' ? 'Local Delivery' : 'Counter Pickup';
+        const modeLabel = fulfillmentMode === 'delivery' ? 'Home Delivery (3h+ Scheduled)' : 'Premise Pickup (On the spot)';
         const lines = [`Hello Chalte Chalte, I would like to place a ${modeLabel} order:`];
         let total = 0;
         orderMap.forEach((item) => {
@@ -3334,6 +4151,14 @@
           lines.push(`- ${item.qty}x ${item.name} (₹${subtotal})`);
         });
         lines.push(`Total: ₹${total}`);
+        if (fulfillmentMode === 'pickup') {
+          lines.push(`Pickup Timing: ${selectedPickupEta} (Ready while I come)`);
+        } else if (selectedDeliveryIso) {
+          const d = new Date(selectedDeliveryIso);
+          if (!Number.isNaN(d.getTime())) {
+            lines.push(`Scheduled Delivery Time: ${formatScheduleDateTime(d)}`);
+          }
+        }
         const name = nameInputEl.value.trim();
         const phone = phoneInputEl.value.trim();
         const address = deliveryAddressInputEl.value.trim();
@@ -3486,21 +4311,36 @@
         });
 
         const hasItems = itemCount > 0;
+        const onCheckoutPage = window.location.hash === '#checkout';
+        const showBar = hasItems && !onCheckoutPage;
+
         cartBarCountEl.textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
         cartBarTotalEl.textContent = `₹${total}`;
-        cartBarEl.classList.toggle('is-visible', hasItems);
-        document.body.classList.toggle('has-cart-bar', hasItems);
+        cartBarEl.classList.toggle('is-visible', showBar);
+        document.body.classList.toggle('has-cart-bar', showBar);
+
+        if (checkoutEmptyEl) checkoutEmptyEl.hidden = hasItems;
+        if (checkoutSummaryWrapEl) checkoutSummaryWrapEl.hidden = !hasItems;
+        if (clearBtnEl) clearBtnEl.hidden = !hasItems;
+        if (upiAmountNoteEl) {
+          upiAmountNoteEl.textContent = hasItems
+            ? `Amount payable: ₹${total} · Scan with any UPI app`
+            : 'Scan with GPay, PhonePe, Paytm, or BHIM';
+        }
 
         totalAmountEl.textContent = `₹${total}`;
-        whatsappLinkEl.setAttribute('aria-disabled', hasItems ? 'false' : 'true');
-        whatsappLinkEl.href = hasItems
+        syncOrderActionState();
+      }
+
+      function syncOrderActionState() {
+        const hasItems = orderMap.size > 0;
+        const scheduleReady = fulfillmentMode === 'pickup' || isDeliveryScheduleValid;
+        const canOrder = hasItems && scheduleReady;
+        whatsappLinkEl.setAttribute('aria-disabled', canOrder ? 'false' : 'true');
+        whatsappLinkEl.href = canOrder
           ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`
           : `https://wa.me/${WHATSAPP_NUMBER}`;
-        copyBtnEl.disabled = !hasItems;
-
-        if (!hasItems && !checkoutModalEl.hidden) {
-          closeCheckoutModal();
-        }
+        copyBtnEl.disabled = !canOrder;
       }
 
       function updateQtyById(id, delta) {
@@ -3520,16 +4360,6 @@
         renderCartState();
       }
 
-      function openCheckoutModal() {
-        if (orderMap.size === 0) return;
-        checkoutModalEl.hidden = false;
-        closeCheckoutBtnEl.focus();
-      }
-
-      function closeCheckoutModal() {
-        checkoutModalEl.hidden = true;
-      }
-
       cards.forEach((card) => {
         const variantBtns = card.querySelectorAll('.variant-btn');
         variantBtns.forEach((btn) => {
@@ -3544,20 +4374,28 @@
         renderCardControl(card);
       });
 
-      openCheckoutBtnEl.addEventListener('click', openCheckoutModal);
-      closeCheckoutBtnEl.addEventListener('click', closeCheckoutModal);
+      if (openCheckoutBtnEl) {
+        openCheckoutBtnEl.addEventListener('click', () => {
+          if (window.location.hash !== '#checkout') {
+            window.location.hash = 'checkout';
+          } else {
+            showPage('checkout', true);
+          }
+        });
+      }
 
-      checkoutModalEl.addEventListener('click', (event) => {
-        if (event.target === checkoutModalEl) {
-          closeCheckoutModal();
-        }
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !checkoutModalEl.hidden) {
-          closeCheckoutModal();
-        }
-      });
+      if (copyUpiBtnEl) {
+        copyUpiBtnEl.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(UPI_ID).then(
+              () => { if (upiCopyStatusEl) upiCopyStatusEl.textContent = 'UPI ID copied.'; },
+              () => { if (upiCopyStatusEl) upiCopyStatusEl.textContent = `UPI ID: ${UPI_ID}`; }
+            );
+          } else if (upiCopyStatusEl) {
+            upiCopyStatusEl.textContent = `UPI ID: ${UPI_ID}`;
+          }
+        });
+      }
 
       fulfillmentBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3565,12 +4403,36 @@
           fulfillmentBtns.forEach((other) => {
             other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
           });
-          deliveryAddressFieldEl.hidden = fulfillmentMode !== 'delivery';
-          if (orderMap.size > 0) {
-            whatsappLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`;
+          const isDelivery = fulfillmentMode === 'delivery';
+          if (pickupSchedulePanelEl) pickupSchedulePanelEl.hidden = isDelivery;
+          if (deliverySchedulePanelEl) deliverySchedulePanelEl.hidden = !isDelivery;
+          deliveryAddressFieldEl.hidden = !isDelivery;
+          if (isDelivery) {
+            renderDeliveryQuickSlots(true);
           }
+          syncOrderActionState();
         });
       });
+
+      pickupEtaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPickupEta = btn.dataset.eta || 'On the spot (~15 mins)';
+          pickupEtaBtns.forEach((other) => {
+            other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          });
+          syncOrderActionState();
+        });
+      });
+
+      if (deliveryDatetimeInputEl) {
+        const onDatetimeEdit = () => {
+          validateDeliverySchedule();
+          syncQuickSlotPressed();
+          syncOrderActionState();
+        };
+        deliveryDatetimeInputEl.addEventListener('input', onDatetimeEdit);
+        deliveryDatetimeInputEl.addEventListener('change', onDatetimeEdit);
+      }
 
       clearBtnEl.addEventListener('click', () => {
         orderMap.clear();
@@ -3581,14 +4443,12 @@
 
       [nameInputEl, phoneInputEl, deliveryAddressInputEl, noteInputEl].forEach((input) => {
         input.addEventListener('input', () => {
-          if (orderMap.size > 0) {
-            whatsappLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`;
-          }
+          syncOrderActionState();
         });
       });
 
       copyBtnEl.addEventListener('click', () => {
-        if (orderMap.size === 0) return;
+        if (orderMap.size === 0 || (fulfillmentMode === 'delivery' && !isDeliveryScheduleValid)) return;
         const text = buildOrderText();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
@@ -3600,6 +4460,7 @@
         }
       });
 
+      renderDeliveryQuickSlots(true);
       renderCartState();
 
       // Home Story Scroll Slide-In
@@ -3646,12 +4507,14 @@
         }
       }
 
-      // Separate Page Router (#home, #order, #find-us)
+      // Separate Page Router (#home, #order, #imported-items, #checkout, #find-us)
       const pages = document.querySelectorAll('.page-view');
       const navLinks = document.querySelectorAll('.header-nav a[data-page-link]');
       const pageTitles = {
         home: 'Chalte Chalte — Your Chai-Stop on the Way',
         order: 'Order — Chalte Chalte',
+        'imported-items': 'Imported Items — Chalte Chalte',
+        checkout: 'Checkout — Chalte Chalte',
         'find-us': 'Find Us — Chalte Chalte'
       };
 
@@ -3676,6 +4539,16 @@
         document.title = pageTitles[pageName] || pageTitles.home;
         if (shouldScroll) {
           window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        const hasItems = Array.from(orderMap.values()).reduce((sum, item) => sum + item.qty, 0) > 0;
+        const showBar = hasItems && pageName !== 'checkout';
+        cartBarEl.classList.toggle('is-visible', showBar);
+        document.body.classList.toggle('has-cart-bar', showBar);
+
+        if (pageName === 'checkout') {
+          renderDeliveryQuickSlots(false);
+          syncOrderActionState();
         }
 
         if (pageName === 'home' && heroRevealEl) {
